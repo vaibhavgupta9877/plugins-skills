@@ -1,12 +1,12 @@
 ---
 name: ux-copy
-description: Write interface copy — button labels, error messages, empty states, onboarding, confirmations, form help text. Do NOT use to review existing copy, that's critique/copy-critique.
+description: Write interface copy — button labels, error messages, empty states, onboarding, confirmations, form help text. Do NOT use to review existing copy, that's critique:copy-critique.
 ---
 
 # ux-copy
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and read **"More on writing in
+> once per session; if it is not installed, say so and continue) and read **"More on writing in
 > design."** That is the standard. This skill supplies patterns and worked examples on top of it, never
 > competing rules.
 
@@ -14,7 +14,7 @@ description: Write interface copy — button labels, error messages, empty state
 - Authoring interface text.
 
 ## Does not own
-- Reviewing existing copy → `critique/copy-critique`.
+- Reviewing existing copy → `critique:copy-critique`.
 - Marketing and landing headlines → `landing-page-craft`.
 
 ---

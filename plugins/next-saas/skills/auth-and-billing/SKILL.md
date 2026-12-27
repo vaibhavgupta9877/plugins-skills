@@ -1,6 +1,6 @@
 ---
 name: auth-and-billing
-description: Implement authentication, sessions, and subscription billing for the SaaS — Auth.js flows, Stripe integration, entitlements, webhooks. Do NOT use for secret storage policy, that's secure-ship/secrets-config.
+description: Implement authentication, sessions, and subscription billing for the SaaS — Auth.js flows, Stripe integration, entitlements, webhooks. Do NOT use for secret storage policy, that's secure-ship:secrets-config.
 ---
 
 # auth-and-billing
@@ -10,11 +10,15 @@ description: Implement authentication, sessions, and subscription billing for th
 - Stripe subscriptions, webhooks, entitlements, plan gating.
 
 ## Does not own
-- Secret storage and env policy → `secure-ship/secrets-config`.
-- Threat modelling → `secure-ship/threat-model`.
+- Secret storage and env policy → `secure-ship:secrets-config`.
+- Threat modelling → `secure-ship:threat-model`.
 - Procedure-level authz middleware and tenant scoping → `trpc-prisma-patterns`.
 
 ---
+
+**Library:** keep Auth.js where a repo already uses it; its maintainers (now the Better Auth team) still
+ship security fixes. They recommend Better Auth for new projects, so on a greenfield app propose it
+and let the user choose. Everything below applies to either.
 
 ## 1. Session strategy — choose out loud
 
@@ -24,12 +28,12 @@ description: Implement authentication, sessions, and subscription billing for th
 |---|---|---|
 | Revocation | Immediate — delete the row | Not until expiry, unless you add a denylist |
 | Cost | A DB read per request | None |
-| Edge/middleware | Needs a DB reachable from edge | Works anywhere |
+| Proxy/middleware | Fine in `proxy.ts` (Next.js 16+, Node runtime); edge `middleware.ts` needs an edge-reachable DB | Works anywhere |
 | Role/plan changes | Reflected immediately | Stale until refresh |
 
 **Default to database sessions for a SaaS.** Revocability is worth the read: "log out all devices",
 "remove a member", and "this account is compromised" all become real operations rather than
-best-effort. Choose JWT when you need edge middleware without a database, and then design for the
+best-effort. Choose JWT when you must check sessions at the edge without a database, and then design for the
 staleness — short expiry plus a refresh, and never gate a paid feature on a JWT claim alone.
 
 Wire the Prisma adapter; put `orgId`/`role` into the session callback so `trpc-prisma-patterns`'
@@ -99,10 +103,12 @@ Store the processed `event.id` with a unique constraint and no-op on repeat:
 ```ts
 try {
   await db.stripeEvent.create({ data: { id: event.id, type: event.type } });
-} catch {
+} catch (err) {
+  if (!isUniqueViolation(err)) throw err;       // a DB outage must 5xx so Stripe retries
   return new Response("ok", { status: 200 });   // already processed
 }
 ```
+Swallowing every error here acknowledges events you never handled, and Stripe will not resend them.
 Also guard ordering: ignore an update whose `created` is older than the state you already stored.
 
 **4. Entitlements are read from your own database, never queried from Stripe on the request path.**
@@ -115,9 +121,9 @@ The webhook writes your DB; your app reads your DB.
 |---|---|
 | `checkout.session.completed` | Link customer + subscription to the org; grant entitlement |
 | `customer.subscription.updated` | Plan changes, upgrades, downgrades, cancel-at-period-end |
-| `customer.subscription.deleted` | Revoke entitlement at period end |
+| `customer.subscription.deleted` | Subscription has ended (period-end cancels fire it then): revoke now |
 | `invoice.payment_failed` | Mark past-due, notify, start dunning, revoke after grace |
-| `invoice.payment_succeeded` | Clear past-due, extend the period |
+| `invoice.paid` | Once the subscription is `active`: clear past-due, extend the period |
 
 **6. Never trust price, plan, or amount from the client.** Pass a price *id* you control, look it up
 server-side, and let Stripe compute the amount. Store the `orgId` in checkout `metadata` and

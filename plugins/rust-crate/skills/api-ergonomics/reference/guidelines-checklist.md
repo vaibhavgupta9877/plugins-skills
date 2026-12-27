@@ -149,4 +149,4 @@ cargo +nightly udeps                          # dependencies you no longer use
 
 **None of these replace reading the docs as a new user.** Open the rendered docs.rs page, start at
 the crate root, and try to accomplish the crate's main task using only what is on the page. Every
-time you have to look at the source, that is a finding — hand them to `critique/api-critique`.
+time you have to look at the source, that is a finding — hand them to `critique:api-critique`.

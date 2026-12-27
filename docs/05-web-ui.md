@@ -17,7 +17,7 @@ When `docs/product-direction.md` exists, relevant web skills consume approved Br
 **description:** `Define, extend, or audit the design token system and component library for a web project — colour, type scale, spacing, radii, elevation, component variants. Do NOT use for one-off page layout — that's web-design-engineering.`
 
 **Owns:** tokens, scales, theming, component API design, variant systems, dark mode, documentation of the system.
-**Does NOT own:** aesthetic direction → `/mnt/skills/public/frontend-design/SKILL.md`; page composition → `web-design-engineering`; visual review → `critique/ui-critique`.
+**Does NOT own:** aesthetic direction → `frontend-design`; page composition → `web-design-engineering`; visual review → `critique/ui-critique`.
 
 **Body must cover:**
 - **[R4] frontend-design directive** — the palette and type *choices* come from there. This skill turns those choices into a system.
@@ -95,7 +95,7 @@ When `docs/product-direction.md` exists, relevant web skills consume approved Br
 **Does NOT own:** reviewing → `critique/copy-critique`; marketing/landing headlines → `landing-page-craft`.
 
 **Body must cover:**
-- **[R4] Read `/mnt/skills/public/frontend-design/SKILL.md`, "More on writing in design."** It is the standard; this skill supplies patterns and examples, not competing rules.
+- **[R4] Invoke the `frontend-design` skill, "More on writing in design."** It is the standard; this skill supplies patterns and examples, not competing rules.
 - Pattern library with before/after pairs: buttons and CTAs · confirmation dialogs (the button says the action, never "OK") · error messages (what happened + how to fix, no apology, never vague) · empty states · loading text · success toasts (past tense of the action's own verb) · destructive confirmations · form validation · permission requests.
 - Consistency rule: an action keeps one name from control to toast to history entry.
 - Name things by what the user controls, never by system internals.

@@ -14,7 +14,7 @@ description: Interrogate the user with interactive multiple-choice questions bef
 ## Does not own
 - Writing the spec or task plan → `spec-writer`.
 - Reviewing code → `code-review`.
-- Auditing an existing design → `critique/architecture-critique`.
+- Auditing an existing design → `critique:architecture-critique`.
 
 ---
 

@@ -16,7 +16,7 @@ on:
 env:
   CARGO_TERM_COLOR: always
   RUSTFLAGS: "-D warnings"
-  MSRV: "1.75"
+  MSRV: "1.85"
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -34,7 +34,7 @@ jobs:
         include:
           - { os: ubuntu-latest, toolchain: beta }   # catches regressions before they hit stable
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with: { toolchain: "${{ matrix.toolchain }}" }
       - uses: Swatinem/rust-cache@v2
@@ -45,9 +45,9 @@ jobs:
     name: msrv
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
-        with: { toolchain: "1.75" }                # keep in sync with rust-version
+        with: { toolchain: "1.85" }                # keep in sync with rust-version
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --all-features
       # An untested MSRV is a fiction. This job is the promise.
@@ -56,7 +56,7 @@ jobs:
     name: feature matrix
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --no-default-features     # the most common broken configuration
@@ -68,7 +68,7 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { components: "clippy, rustfmt" }
       - uses: Swatinem/rust-cache@v2
@@ -79,7 +79,7 @@ jobs:
     name: docs
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
       - uses: Swatinem/rust-cache@v2
       - run: cargo doc --no-deps --all-features
@@ -93,14 +93,14 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: obi1kenobi/cargo-semver-checks-action@v2
 
   deny:
     name: cargo-deny
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
         with: { command: check }
 
@@ -109,7 +109,7 @@ jobs:
     runs-on: ubuntu-latest
     # Delete this job if the crate is #![forbid(unsafe_code)].
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@nightly
         with: { components: miri }
       - run: cargo miri test
@@ -132,8 +132,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     environment: crates-io          # require a manual approval before the irreversible step
+    permissions:
+      contents: write               # create the GitHub release
+      id-token: write               # trusted publishing
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
 
@@ -154,22 +157,27 @@ jobs:
         # Read this in the log before approving. It is the last reversible moment:
         # a published version is public forever, and yank does not delete anything.
 
+      - uses: rust-lang/crates-io-auth-action@v1
+        id: auth
       - run: cargo publish
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}   # short-lived, revoked after the job
 
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: false
           body_path: RELEASE_NOTES.md        # the changelog section for this version
 ```
 
+Trusted publishing needs one manual `cargo publish` first, then linking the repo and workflow in the
+crate's crates.io settings. After that there is no long-lived token to leak.
+
 The `environment:` gate is what makes the publish deliberate. Without it a mistyped tag publishes a
 version you cannot delete.
 
 **After the workflow finishes, open `https://docs.rs/crate/<name>/<version>/builds` and confirm the
-docs build succeeded.** CI cannot check this for you, and a failure is only fixable with a new
-version.
+docs build succeeded.** CI cannot check this for you, and a failure caused by the source is only
+fixable with a new version.
 
 ---
 

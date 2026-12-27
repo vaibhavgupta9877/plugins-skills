@@ -6,17 +6,17 @@ description: Build the interaction detail that makes an interface feel hand-craf
 # design-engineering
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. This skill is the
+> once per session; if it is not installed, say so and continue) and follow it. This skill is the
 > craft layer underneath its aesthetic direction, never a replacement for it.
 
 ## Owns
 - Interaction states, perceived performance, and the micro-detail between design and engineering.
 
 ## Does not own
-- Visual and layout design → `web-ui/web-design-engineering`, `web-ui/design-system`.
+- Visual and layout design → `web-ui:web-design-engineering`, `web-ui:design-system`.
 - Pure animation timing decisions → `animate`.
 - Scroll-linked motion → `scroll-motion`.
-- Judging the result → `critique/ui-critique`, `critique/motion-critique`.
+- Judging the result → `critique:ui-critique`, `critique:motion-critique`.
 
 **This is the highest-leverage skill in the plugin for "doesn't look AI-generated."** Unseen details
 compound: no single one is noticed, and their absence is felt as cheapness.
@@ -82,7 +82,7 @@ half.
   and how to fix it. Put the retry next to the thing that failed.
 - Disable double submission, and make it idempotent underneath rather than relying on the disable.
 - Empty is a fifth state and belongs to the screen, not the control — see
-  `web-ui/web-design-engineering`.
+  `web-ui:web-design-engineering`.
 
 ---
 
@@ -114,7 +114,8 @@ half.
 
 - **Follow the pointer 1:1** while dragging. Any smoothing during the drag reads as lag.
 - **Resist at boundaries** — rubber-band with diminishing returns, never a hard stop.
-- **Spring on release**, seeded with the release velocity. See `animate/reference/spring-presets.md`.
+- **Spring on release**, seeded with the release velocity. See
+  `${CLAUDE_PLUGIN_ROOT}/skills/animate/reference/spring-presets.md`.
 - **Dismiss on velocity, not only distance**: a fast short flick dismisses; a slow long drag that
   stops short snaps back.
 - **Cancel cleanly** on Escape and on pointer-cancel, returning with the same spring.

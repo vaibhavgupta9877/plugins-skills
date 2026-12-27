@@ -29,7 +29,7 @@ model Subscription {
   org                Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
 }
 
-enum SubStatus { TRIALING ACTIVE PAST_DUE CANCELED INCOMPLETE }
+enum SubStatus { TRIALING ACTIVE PAST_DUE UNPAID PAUSED CANCELED INCOMPLETE INCOMPLETE_EXPIRED }
 ```
 
 `stripeCustomerId` is stored the moment a customer is created, so a webhook arriving before the
@@ -45,8 +45,12 @@ import Stripe from "stripe";
 import { headers } from "next/headers";
 import { db } from "@/server/db";
 import { env } from "@/env";
+import { Prisma } from "@/generated/prisma/client";   // "@prisma/client" before Prisma 7
 
 const stripe = new Stripe(env.STRIPE_SECRET_KEY);
+
+const isUniqueViolation = (err: unknown) =>
+  err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002";
 
 export async function POST(req: Request) {
   // 1. RAW body. Never a parsed one — the signature is over the exact bytes.
@@ -66,7 +70,8 @@ export async function POST(req: Request) {
   // 2. Idempotency: unique insert wins the race, duplicates exit early.
   try {
     await db.stripeEvent.create({ data: { id: event.id, type: event.type } });
-  } catch {
+  } catch (err) {
+    if (!isUniqueViolation(err)) throw err;       // DB down ⇒ 5xx ⇒ Stripe retries
     return new Response("ok", { status: 200 });   // already handled
   }
 
@@ -84,8 +89,8 @@ export async function POST(req: Request) {
 }
 ```
 
-Three things this gets right that hand-written handlers usually don't: the raw body, the idempotency
-marker deleted on failure so the retry is not swallowed, and a 5xx (not a 200) when handling fails so
+Four things this gets right that hand-written handlers usually don't: the raw body, only a unique
+violation counted as a duplicate, the idempotency marker deleted on failure so the retry is not swallowed, and a 5xx (not a 200) when handling fails so
 Stripe actually retries.
 
 ---
@@ -97,9 +102,9 @@ Stripe actually retries.
 | `checkout.session.completed` | Payment succeeded, subscription created | Resolve org from `metadata.orgId`; upsert Subscription; grant entitlement |
 | `customer.subscription.created` | Belt-and-braces for the above | Upsert; idempotent with the previous |
 | `customer.subscription.updated` | Plan change, seat change, `cancel_at_period_end`, status change | Upsert status, priceId, seats, period end |
-| `customer.subscription.deleted` | Subscription ended | Set `CANCELED`, revoke at `currentPeriodEnd` |
+| `customer.subscription.deleted` | Subscription ended | Set `CANCELED`, revoke now; a period-end cancel only fires this once the period is over |
 | `invoice.payment_failed` | Card declined | `PAST_DUE`, set `pastDueSince`, notify, start dunning |
-| `invoice.payment_succeeded` | Renewal or recovery | Clear `pastDueSince`, extend `currentPeriodEnd` |
+| `invoice.paid` | Renewal or recovery | Confirm the subscription is `active`; clear `pastDueSince`, extend `currentPeriodEnd` |
 | `customer.subscription.trial_will_end` | 3 days left | Notify; prompt for a payment method |
 
 **Missing `invoice.payment_failed` means users keep paid access for free indefinitely.** It is the
@@ -119,6 +124,10 @@ await db.subscription.updateMany({
   data: { status, priceId, currentPeriodEnd, updatedAtStripe: createdAt },
 });
 ```
+
+From API version `2025-03-31.basil`, the period lives on the item
+(`sub.items.data[0].current_period_end`), not the subscription, and an invoice's subscription id is at
+`invoice.parent.subscription_details.subscription`. Check the pinned API version before reading either.
 
 `updateMany` with the timestamp guard makes stale events no-ops instead of state corruption.
 

@@ -1,11 +1,11 @@
 ---
 name: flutter-animation-system
-description: Use when implementing Flutter animation APIs and mechanics. Do NOT use to decide what to animate or how it should feel — that's `animate/flutter-motion-craft`.
+description: Use when implementing Flutter animation APIs and mechanics. Do NOT use to decide what to animate or how it should feel — that's `animate:flutter-motion-craft`.
 ---
 
 # flutter-animation-system
 
-> **Boundary.** `animate/flutter-motion-craft` makes the *decision* — what animates, how long, what
+> **Boundary.** `animate:flutter-motion-craft` makes the *decision* — what animates, how long, what
 > curve, how it should feel, and whether it should animate at all. This skill *implements* that
 > decision. **If craft has already specified the motion, implement it exactly — do not re-decide.**
 > If no decision exists yet, load `flutter-motion-craft` first rather than inventing timings here.
@@ -14,8 +14,8 @@ description: Use when implementing Flutter animation APIs and mechanics. Do NOT 
 - The API and mechanics of Flutter animation.
 
 ## Does not own
-- Motion taste, timing, choreography → `animate/flutter-motion-craft`.
-- Judging existing motion → `critique/motion-critique`.
+- Motion taste, timing, choreography → `animate:flutter-motion-craft`.
+- Judging existing motion → `critique:motion-critique`.
 - Layout and theming → `flutter-ui-craft`.
 
 ---
@@ -102,7 +102,7 @@ Animation<double> _step(int i, int n) => CurvedAnimation(
 
 Multiple controllers drift, cannot be reversed as a unit, and multiply the disposal surface. With one
 controller the sequence has a single `duration`, a single `reverse()`, and one interruption point.
-Craft sets the stagger delay (typically 20–50 ms per item, for a handful of items only); convert that
+Craft sets the stagger delay (30–80 ms per item, for a handful of items only); convert that
 delay into a fraction of the total duration for the `Interval`.
 
 ---

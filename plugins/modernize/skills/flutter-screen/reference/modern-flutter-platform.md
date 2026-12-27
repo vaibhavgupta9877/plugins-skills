@@ -52,7 +52,7 @@ Current Flutter APIs and platform expectations that make a screen feel native in
 
 | Use | Note |
 |---|---|
-| Implicit animations and `*Transition` widgets first | Per `animate/flutter-motion-craft` |
+| Implicit animations and `*Transition` widgets first | Per `animate:flutter-motion-craft` |
 | `animations` package transitions (`SharedAxisTransition`, `FadeThroughTransition`, `OpenContainer`) | Material motion patterns on Android; shorten for desktop |
 | `FragmentProgram` shaders / `CustomPainter` | Only for the one Signature-tier moment, with a static fallback |
 | Test on **Impeller** where it is the platform default; check the renderer per platform | Shader jank and raster costs differ by renderer |

@@ -1,6 +1,6 @@
 ---
 name: secrets-config
-description: Handle secrets, environment variables, and configuration safely across Next.js, Flutter, and Rust. Use when adding any key, token, or env-dependent setting. Do NOT use for auth flow design — that's next-saas/auth-and-billing.
+description: Handle secrets, environment variables, and configuration safely across Next.js, Flutter, and Rust. Use when adding any key, token, or env-dependent setting. Do NOT use for auth flow design — that's next-saas:auth-and-billing.
 ---
 
 # secrets-config
@@ -11,7 +11,7 @@ description: Handle secrets, environment variables, and configuration safely acr
 - Key rotation, and what must never reach a client bundle.
 
 ## Does not own
-- Auth flow and session design → `next-saas/auth-and-billing`.
+- Auth flow and session design → `next-saas:auth-and-billing`.
 - Dependency risk → `dependency-audit`.
 - Attack surface analysis → `threat-model`.
 
@@ -87,10 +87,11 @@ Consequences, non-negotiable:
   and safe to be absent.
 - Secrets come in as parameters from the caller, not read from the ambient environment by
   a library. Libraries take config; binaries read env.
-- `crates.io` tokens live in CI secrets only (`CARGO_REGISTRY_TOKEN`), never in
+- Publish from CI with crates.io trusted publishing (OIDC, no stored token). Where a token is
+  unavoidable it lives in CI secrets only (`CARGO_REGISTRY_TOKEN`), never in
   `~/.cargo/credentials` on a shared machine and never echoed in a CI log.
 - Do not log a secret-bearing struct. Implement `Debug` manually or wrap in a type whose
-  `Debug` prints `[redacted]` (e.g. `secrecy::Secret`).
+  `Debug` prints `[redacted]` (e.g. `secrecy::SecretString`).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: trpc-prisma-patterns
-description: Write tRPC routers and Prisma queries — procedure design, input validation, authorization middleware, transactions, N+1 avoidance, migrations. Do NOT use for public API surface review, that's critique/api-critique.
+description: Write tRPC routers and Prisma queries — procedure design, input validation, authorization middleware, transactions, N+1 avoidance, migrations. Do NOT use for public API surface review, that's critique:api-critique.
 ---
 
 # trpc-prisma-patterns
@@ -13,7 +13,7 @@ description: Write tRPC routers and Prisma queries — procedure design, input v
 ## Does not own
 - Auth session setup and billing → `auth-and-billing`.
 - Designing a new surface before implementation → `api-design`.
-- Reviewing an existing surface → `critique/api-critique`.
+- Reviewing an existing surface → `critique:api-critique`.
 - Deploy-time DB configuration and pooling → `deploy-observability`.
 
 ---
@@ -78,7 +78,7 @@ Nest at most two levels: `invoice.list`, `invoice.issue`, `org.member.invite`.
 **Every procedure has a Zod schema that accepts exactly what it uses.** No pass-through objects, no
 `z.any()`, no fields the handler ignores.
 
-- Constrain: `z.string().uuid()`, `z.string().email()`, `.min()`/`.max()` on anything free-text,
+- Constrain: `z.uuid()`, `z.email()` (Zod 4; `z.string().uuid()` on 3), `.min()`/`.max()` on anything free-text,
   `.positive().int()` on counts, enums for enums.
 - Cap list inputs (`z.array(...).max(100)`) — an unbounded array is a free denial-of-service.
 - Define the schema in `features/<feature>/schema.ts` and import it on both sides, so the form and
@@ -139,6 +139,8 @@ catches N+1 before it reaches a production dataset where it becomes a timeout.
 
 ## 6. Migrations
 
+- On Prisma 7, `migrate dev` no longer generates the client or seeds: run `prisma generate` and
+  `prisma db seed` yourself.
 - `prisma migrate dev` locally; **`prisma migrate deploy` in CI**. Never `db push` against production
   — it can drop columns without warning and leaves no migration history.
 - Review every migration for **lock duration on large tables** before it ships. On Postgres:

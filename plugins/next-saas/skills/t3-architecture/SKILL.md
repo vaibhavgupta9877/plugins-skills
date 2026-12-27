@@ -1,6 +1,6 @@
 ---
 name: t3-architecture
-description: Set up, structure, or restructure a T3 Next.js application — folder layout, server/client boundaries, env validation, layering conventions. Do NOT use for UI composition, that's web-ui/web-design-engineering.
+description: Set up, structure, or restructure a T3 Next.js application — folder layout, server/client boundaries, env validation, layering conventions. Do NOT use for UI composition, that's web-ui:web-design-engineering.
 ---
 
 # t3-architecture
@@ -14,7 +14,7 @@ description: Set up, structure, or restructure a T3 Next.js application — fold
 - tRPC procedure and Prisma query design → `trpc-prisma-patterns`.
 - Auth flows and billing → `auth-and-billing`.
 - Deploy and CI → `deploy-observability`.
-- Task plans and specs → `core-eng/spec-writer`.
+- Task plans and specs → `core-eng:spec-writer`.
 
 **Stack:** Next.js App Router · TypeScript · tRPC · Prisma · Auth.js · Tailwind · Vercel-primary.
 **Portability:** flag every Vercel-coupled decision and name the portable alternative —
@@ -40,7 +40,7 @@ see `deploy-observability` for the lock-in map.
 4. **Root error boundary and `not-found`**, both designed rather than default.
 5. **A logger** — structured, not `console.log`. See `deploy-observability`.
 6. **Base layout** with fonts (`next/font`), theme provider, and the token layer from
-   `web-ui/design-system`.
+   `web-ui:design-system`.
 7. **`CLAUDE.md`** documenting the conventions below, so they survive the next session.
 
 ---
@@ -111,7 +111,7 @@ fail the build, not production.**
 - Import the validated `env` object everywhere; `process.env` appears only inside `runtimeEnv`.
 - `NEXT_PUBLIC_*` is public forever. Only public identifiers go in the `client` schema.
 
-Full templates and the pre-commit secret scan: `secure-ship/secrets-config` and its
+Full templates and the pre-commit secret scan: `secure-ship:secrets-config` and its
 `reference/env-checklist.md`. Do not duplicate those rules here.
 
 ---
@@ -121,14 +121,23 @@ Full templates and the pre-commit secret scan: `secure-ship/secrets-config` and 
 Next.js dev hot-reload re-evaluates modules, so a naive `new PrismaClient()` opens a new connection
 pool on every save until the database refuses connections.
 
+**Pin the major version.** `prisma@latest` is 8, a different schema and query API, while
+`@prisma/client@latest` is still 7, so an unpinned install mixes them. These skills are written for
+Prisma 7: install `prisma@7 @prisma/client@7 @prisma/adapter-pg@7`. If the repo is on 8, follow its
+docs for syntax and keep only the rules here. On 6, import from `@prisma/client` and drop the adapter.
+
 ```ts
 // src/server/db.ts
 import "server-only";
-import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@/generated/prisma/client";   // the generator's `output` path
 import { env } from "@/env";
 
 const createClient = () =>
-  new PrismaClient({ log: env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"] });
+  new PrismaClient({
+    adapter: new PrismaPg({ connectionString: env.DATABASE_URL }),
+    log: env.NODE_ENV === "development" ? ["query", "error", "warn"] : ["error"],
+  });
 
 const globalForPrisma = globalThis as unknown as { prisma?: ReturnType<typeof createClient> };
 

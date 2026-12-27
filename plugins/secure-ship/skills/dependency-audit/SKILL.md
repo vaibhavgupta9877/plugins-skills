@@ -1,6 +1,6 @@
 ---
 name: dependency-audit
-description: Audit third-party dependencies for vulnerabilities, licence conflicts, abandonment, and bloat across npm, pub.dev, and crates.io. Do NOT use for version pinning at publish time — that's rust-crate/publish-open-source.
+description: Audit third-party dependencies for vulnerabilities, licence conflicts, abandonment, and bloat across npm, pub.dev, and crates.io. Do NOT use for version pinning at publish time — that's rust-crate:publish-open-source.
 ---
 
 # dependency-audit
@@ -11,7 +11,7 @@ description: Audit third-party dependencies for vulnerabilities, licence conflic
 - Separating real risk from scanner noise.
 
 ## Does not own
-- Version pinning and semver policy for publishing → `rust-crate/publish-open-source`.
+- Version pinning and semver policy for publishing → `rust-crate:publish-open-source`.
 - Secret storage → `secrets-config`.
 - Release go/no-go → `prod-readiness-gate`.
 

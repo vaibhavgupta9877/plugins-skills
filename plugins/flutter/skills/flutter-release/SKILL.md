@@ -1,6 +1,6 @@
 ---
 name: flutter-release
-description: Build, sign, package, and distribute Flutter apps for Android, Windows, and Linux — store submission, installers, CI, versioning. Use for shipping, not for the go/no-go decision — that's secure-ship/prod-readiness-gate.
+description: Build, sign, package, and distribute Flutter apps for Android, Windows, and Linux — store submission, installers, CI, versioning. Use for shipping, not for the go/no-go decision — that's secure-ship:prod-readiness-gate.
 ---
 
 # flutter-release
@@ -9,9 +9,9 @@ description: Build, sign, package, and distribute Flutter apps for Android, Wind
 - Build configuration, flavours, signing, packaging, store and distribution mechanics, release CI.
 
 ## Does not own
-- Whether the release should happen at all → `secure-ship/prod-readiness-gate`.
+- Whether the release should happen at all → `secure-ship:prod-readiness-gate`.
 - Runtime platform behaviour → `flutter-desktop-platform`.
-- Secret values and env policy → `secure-ship/secrets-config`.
+- Secret values and env policy → `secure-ship:secrets-config`.
 
 ---
 
@@ -33,7 +33,7 @@ flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
   `""`. Assert on startup that every required key is non-empty, in dev and staging.
 - **Nothing in a `--dart-define` is secret.** It is compiled into a binary the user holds and can be
   extracted with `strings`. API base URLs and feature flags: yes. Any credential that grants access:
-  no — see `secure-ship/secrets-config`.
+  no — see `secure-ship:secrets-config`.
 
 ---
 
@@ -65,8 +65,8 @@ flutter build appbundle --flavor prod --dart-define-from-file=config/prod.json
   need per-machine install, custom actions, or file associations on older setups.
 - **Code signing: state the cost plainly.** An unsigned Windows binary triggers a SmartScreen
   "unrecognised app" warning that a majority of non-technical users will not click through. **Budget
-  for an OV or EV certificate** (EV gets reputation immediately; OV accumulates it over installs and
-  time). This is not optional polish — it materially determines install rate.
+  for an OV or EV certificate** or a managed service such as Azure
+  Artifact Signing (none gives instant reputation, EV included; it builds with downloads over time). This is not optional polish — it materially determines install rate.
 - Sign with `signtool` in CI using a certificate from a secret store or a cloud HSM. Timestamp the
   signature (`/tr`), or the binary stops validating when the certificate expires.
 - **Bundle the correct VC++ redistributable** or the app fails to start on a clean machine with a

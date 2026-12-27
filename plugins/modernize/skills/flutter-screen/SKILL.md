@@ -1,12 +1,12 @@
 ---
 name: flutter-screen
-description: Use when modernizing an existing Flutter screen or flow end-to-end to S-tier — audit, direction, rebuild, verify across platforms. Do NOT use for a single discipline (flutter-ui-craft, flutter-motion-craft, critique/*) or web (modernize/web-page).
+description: Use when modernizing an existing Flutter screen or flow end-to-end to S-tier — audit, direction, rebuild, verify across platforms. Do NOT use for a single discipline (flutter-ui-craft, flutter-motion-craft, critique/*) or web (modernize:web-page).
 ---
 
-# modernize/flutter-screen
+# modernize:flutter-screen
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. It is the source of
+> once per session; if it is not installed, say so and continue) and follow it. It is the source of
 > truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill only
 > sequences the other skills on top of it and never contradicts it.
 
@@ -20,12 +20,12 @@ description: Use when modernizing an existing Flutter screen or flow end-to-end 
 ## Does not own
 Every discipline is delegated. This skill never re-states their rules; it calls them.
 - Brand, design language, surface brief → `product-direction/*`. Reference study → host `tastemaker`.
-- Theme, widgets, adaptive layout, states → `flutter/flutter-ui-craft`. Structure and state
-  management → `flutter/flutter-architecture`. Windows/Linux specifics → `flutter/flutter-desktop-platform`.
-- Motion decision → `animate/flutter-motion-craft`; motion API → `flutter/flutter-animation-system`.
-- Interface copy → `web-ui/ux-copy` (its patterns are stack-agnostic). Judgement → `critique/*`.
-- Diff review, tests, commits → `core-eng/*`. Ship gate → `secure-ship/prod-readiness-gate`.
-- Web pages → `modernize/web-page`. A whole-app re-architecture → `flutter/flutter-architecture`.
+- Theme, widgets, adaptive layout, states → `flutter:flutter-ui-craft`. Structure and state
+  management → `flutter:flutter-architecture`. Windows/Linux specifics → `flutter:flutter-desktop-platform`.
+- Motion decision → `animate:flutter-motion-craft`; motion API → `flutter:flutter-animation-system`.
+- Interface copy → `web-ui:ux-copy` (its patterns are stack-agnostic). Judgement → `critique/*`.
+- Diff review, tests, commits → `core-eng/*`. Ship gate → `secure-ship:prod-readiness-gate`.
+- Web pages → `modernize:web-page`. A whole-app re-architecture → `flutter:flutter-architecture`.
 
 **How to call a skill:** use the Skill tool with its qualified name (`flutter:flutter-ui-craft`). Load
 each skill only in the phase that needs it — never all at once. If a plugin is not enabled, say so,
@@ -156,6 +156,6 @@ Re-check the preservation list after steps 1, 3, and 7.
 - Keep what works; stop and ask only at the two gates or on a preservation risk.
 
 ## Sources
-Orchestrates this marketplace's `product-direction`, `flutter`, `animate`, `web-ui/ux-copy`,
+Orchestrates this marketplace's `product-direction`, `flutter`, `animate`, `web-ui:ux-copy`,
 `critique`, `core-eng`, and `secure-ship` skills; `frontend-design` (Anthropic). Scorecard bars derive
-from WCAG 2.1 AA, Flutter profiling guidance, and `art-direction/reference/anti-slop.md`.
+from WCAG 2.1 AA, Flutter profiling guidance, and `product-direction:art-direction`'s anti-slop gate.

@@ -25,7 +25,7 @@ steps cannot be undone after `cargo publish`.
 - [ ] `#[non_exhaustive]` on every public enum and every struct that may grow.
 - [ ] No dependency type appears in the public API unless deliberately version-locked or `pub use`d.
 - [ ] `#[must_use]` on builders and pure transforms.
-- [ ] Reviewed by `critique/api-critique` if the surface changed meaningfully.
+- [ ] Reviewed by `critique:api-critique` if the surface changed meaningfully.
 
 ---
 
@@ -52,7 +52,7 @@ steps cannot be undone after `cargo publish`.
 cargo build --no-default-features
 cargo build --all-features
 cargo test  --all-features
-cargo +$MSRV check --all-features          # e.g. cargo +1.75 check
+cargo +$MSRV check --all-features          # e.g. cargo +1.85 check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo fmt --check
 cargo deny check
@@ -120,8 +120,8 @@ cargo publish
 ## H. After publish — do not skip
 
 - [ ] **Open the docs.rs build log** (`https://docs.rs/crate/<name>/<version>/builds`) and confirm it
-      succeeded. A failed docs.rs build cannot be retried by re-publishing the same version; the only
-      fix is a new patch release.
+      succeeded. If it failed on docs.rs's side, trigger a rebuild from the crate's version list on
+      crates.io; if the cause is in the source, the only fix is a new patch release.
 - [ ] `cargo add <crate>@<version>` in a scratch project, then compile and run the README example
       against the published artifact — not the local path.
 - [ ] Create the GitHub release from the tag, with the changelog section as the body.
@@ -136,4 +136,4 @@ cargo publish
    consumers.**
 3. Note the yank and its reason in the changelog.
 4. If a secret was published: **rotate the credential now.** Yanking does not remove the file, and
-   crates.io does not delete versions. See `secure-ship/secrets-config`.
+   crates.io does not delete versions. See `secure-ship:secrets-config`.

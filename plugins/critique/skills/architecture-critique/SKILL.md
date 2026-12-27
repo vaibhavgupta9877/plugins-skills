@@ -1,6 +1,6 @@
 ---
 name: architecture-critique
-description: Audit a system or module's structure — boundaries, coupling, data flow, state ownership, scalability. Use for whole-design review. Do NOT use for PR diffs — that's core-eng/code-review.
+description: Audit a system or module's structure — boundaries, coupling, data flow, state ownership, scalability. Use for whole-design review. Do NOT use for PR diffs — that's core-eng:code-review.
 ---
 
 # architecture-critique
@@ -11,9 +11,9 @@ description: Audit a system or module's structure — boundaries, coupling, data
 - Extensibility and replaceability, judged against the actual scale.
 
 ## Does not own
-- Diff and PR review → `core-eng/code-review`.
+- Diff and PR review → `core-eng:code-review`.
 - Public API shape and ergonomics → `api-critique`.
-- Security and attack surface → `secure-ship/threat-model`.
+- Security and attack surface → `secure-ship:threat-model`.
 - Building the restructure → the relevant stack plugin.
 
 **Findings only. No diff required, and no code written.**

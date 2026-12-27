@@ -1,18 +1,18 @@
 ---
 name: improve-animations
-description: Fix motion that already exists but feels wrong — sluggish, janky, distracting, or uninterruptible. Do NOT use to judge quality without changing it — that's critique/motion-critique.
+description: Fix motion that already exists but feels wrong — sluggish, janky, distracting, or uninterruptible. Do NOT use to judge quality without changing it — that's critique:motion-critique.
 ---
 
 # improve-animations
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow its restraint guidance.
+> once per session; if it is not installed, say so and continue) and follow its restraint guidance.
 
 ## Owns
 - Refining motion that already exists, and deleting motion that should not.
 
 ## Does not own
-- Judgement-only output with no changes → `critique/motion-critique`.
+- Judgement-only output with no changes → `critique:motion-critique`.
 - New motion → `animate`.
 - Finding where motion is missing → `find-animation-opportunities`.
 

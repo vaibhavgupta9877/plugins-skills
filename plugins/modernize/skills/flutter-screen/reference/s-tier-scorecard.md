@@ -21,11 +21,11 @@ high-frequency task screens, where restraint *is* the S-tier answer).
 
 | Gate | Pass condition | Checked by |
 |---|---|---|
-| G1 Accessibility | `Semantics` on custom controls; targets ≥ 48dp on touch; contrast AA in both schemes; text scale 2.0 with no clipping; full keyboard traversal on desktop; `disableAnimations` honoured | `critique/a11y-review` |
-| G2 Performance | Profile mode, real mid-range device: no janky frames in the recorded key interactions (build and raster each within the frame budget); no `Opacity`/`saveLayer` on animating subtrees; unbounded lists are lazy | `flutter/flutter-animation-system` §9 |
+| G1 Accessibility | `Semantics` on custom controls; targets ≥ 48dp on touch; contrast AA in both schemes; text scale 2.0 with no clipping; full keyboard traversal on desktop; `disableAnimations` honoured | `critique:a11y-review` |
+| G2 Performance | Profile mode, real mid-range device: no janky frames in the recorded key interactions (build and raster each within the frame budget); no `Opacity`/`saveLayer` on animating subtrees; unbounded lists are lazy | `flutter:flutter-animation-system` §9 |
 | G3 Honest content | No fabricated stats, reviews, users, or ratings; placeholders flagged | this skill |
 | G4 Preservation | Every Phase 0 preservation item confirmed intact | this skill |
-| G5 No regressions | `flutter analyze` clean; existing tests pass; Phase 1 "what is working" still works | `core-eng/test-strategy` |
+| G5 No regressions | `flutter analyze` clean; existing tests pass; Phase 1 "what is working" still works | `core-eng:test-strategy` |
 
 ---
 
@@ -34,7 +34,7 @@ high-frequency task screens, where restraint *is* the S-tier answer).
 | # | Dimension | Score-3 bar | Common score-1 tell |
 |---|---|---|---|
 | D1 | **Hierarchy** | The primary task or message is found first on every form factor; one primary action per view | Equal-weight cards; FAB + button competing |
-| D2 | **Design language** | Premise-led; past the Material default; anti-slop tells 0–2 (`product-direction/skills/art-direction/reference/anti-slop.md`) | Seed purple, stock `Card`s, default `AppBar` |
+| D2 | **Design language** | Premise-led; past the Material default; anti-slop tells 0–2 (`reference/anti-slop.md` in `product-direction:art-direction`) | Seed purple, stock `Card`s, default `AppBar` |
 | D3 | **Typography** | `TextTheme` roles only at call sites; bundled display face with character + workhorse; height/tracking in the role; tabular figures for changing numbers | `TextStyle(fontSize: 19)` inline |
 | D4 | **Colour and theming** | Designed `ColorScheme` for light and dark; semantic `ThemeExtension` tokens; rationed accent; dark theme is designed, not inverted | Only `fromSeed`; greys picked per widget |
 | D5 | **Layout and rhythm** | One spacing scale; content width capped on wide screens; density differs by tier deliberately | Phone column stretched to 1440dp |

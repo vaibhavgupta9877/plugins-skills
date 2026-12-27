@@ -5,7 +5,10 @@ description: Use when translating approved product/brand context into direction 
 
 # experience-direction
 
-> Before doing anything else, read `/mnt/skills/public/frontend-design/SKILL.md` and follow it. It is the source of truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds stack-specific execution on top of it and never contradicts it.
+> **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
+> once per session; if it is not installed, say so and continue) and follow it. It is the source of
+> truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds
+> surface-specific direction on top of it and never contradicts it.
 
 ## Owns
 - Translating approved product/brand context into a surface-specific experience direction and acceptance criteria.

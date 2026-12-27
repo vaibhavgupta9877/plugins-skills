@@ -110,5 +110,5 @@ When you have the cause, state all four — not just the fix:
    authoring to `test-strategy`.
 
 If the root cause implies a design problem rather than a typo, say so and hand off to
-`grill-me` or `critique/architecture-critique` — do not quietly redesign a subsystem inside
+`grill-me` or `critique:architecture-critique` — do not quietly redesign a subsystem inside
 a bug fix.

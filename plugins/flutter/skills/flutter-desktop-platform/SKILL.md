@@ -82,7 +82,7 @@ Also:
 Desktop input is a different interaction model, not an accessory to touch.
 
 - **`Shortcuts` / `Actions` / `Focus`** — declare intents, bind keys once, and keep the actions
-  testable. Scattering `RawKeyboardListener` around does not compose.
+  testable. Scattering `KeyboardListener` (or the deprecated `RawKeyboardListener`) around does not compose.
 - **Standard accelerators are muscle memory**: Ctrl+N/O/S/W/Q, Ctrl+Z / Ctrl+Shift+Z, Ctrl+F,
   F2 to rename, Delete, Escape to dismiss, Enter to confirm, Tab traversal, Space to activate.
   Breaking these is a bug even if nothing crashes.

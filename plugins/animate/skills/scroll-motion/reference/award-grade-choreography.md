@@ -1,6 +1,6 @@
 # Award-grade choreography (marketing narrative surfaces only)
 
-Load this only when the page is a marketing, editorial, or portfolio narrative **and** a `Design language` section (from `product-direction/art-direction`) or the brief calls for editorial/cinematic tempo. Product UI never uses these patterns. Every pattern keeps the Step 2 non-negotiables: native scroll, content readable without JS and under reduced motion.
+Load this only when the page is a marketing, editorial, or portfolio narrative **and** a `Design language` section (from `product-direction:art-direction`) or the brief calls for editorial/cinematic tempo. Product UI never uses these patterns. Every pattern keeps the Step 2 non-negotiables: native scroll, content readable without JS and under reduced motion.
 
 ## 0. One ticker, one engine
 

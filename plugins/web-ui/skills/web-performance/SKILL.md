@@ -1,21 +1,19 @@
 ---
 name: web-performance
-description: Diagnose and fix web performance — Core Web Vitals, bundle size, render blocking, image and font loading in Next.js. Do NOT use for server or deploy-side performance — that's next-saas/deploy-observability.
+description: Diagnose and fix web performance — Core Web Vitals, bundle size, render blocking, image and font loading in Next.js. Do NOT use for server or deploy-side performance — that's next-saas:deploy-observability.
 ---
 
 # web-performance
-
-> Before doing anything else, read `/mnt/skills/public/frontend-design/SKILL.md` and follow it. It is the source of truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds stack-specific execution on top of it and never contradicts it.
 
 ## Owns
 - LCP, CLS, and INP diagnosis and repair.
 - Bundle analysis, asset strategy, render-blocking removal.
 
 ## Does not own
-- Animation jank and dropped frames → `animate/improve-animations`.
-- Server, database, and deploy performance → `next-saas/deploy-observability`,
-  `next-saas/trpc-prisma-patterns` (N+1 queries).
-- Release gating → `secure-ship/prod-readiness-gate`.
+- Animation jank and dropped frames → `animate:improve-animations`.
+- Server, database, and deploy performance → `next-saas:deploy-observability`,
+  `next-saas:trpc-prisma-patterns` (N+1 queries).
+- Release gating → `secure-ship:prod-readiness-gate`.
 
 ---
 
@@ -49,8 +47,8 @@ a hero image or a heading rendered in a webfont — guessing wastes the whole se
 
 Then, in order of typical payoff:
 
-- `priority` on the LCP image (and **only** that one — `priority` on everything is the same as on
-  nothing). Correct `sizes` so the browser doesn't download a 2400px image for a 400px slot.
+- `preload` plus `fetchPriority="high"` on the LCP image (`priority` before Next.js 16), and **only**
+  that one — prioritising everything is the same as prioritising nothing. Correct `sizes` so the browser doesn't download a 2400px image for a 400px slot.
 - Serve modern formats; let `next/image` handle AVIF/WebP negotiation.
 - **`next/font` to self-host**, which removes a DNS lookup, a connection, and a redirect to
   fonts.gstatic.com from the critical path. Subset it.
@@ -97,7 +95,9 @@ INP replaced FID and is much harder to pass, because it measures every interacti
 
 ## Step 5 — Bundle
 
-Run `@next/bundle-analyzer` and read it before guessing. The usual offenders, in order:
+Run the analyzer and read it before guessing: `next analyze` for Turbopack builds (the default from
+Next.js 16; needs 16.1+), `@next/bundle-analyzer` for Webpack builds. `next build` no longer prints
+First Load JS from 16 on. The usual offenders, in order:
 
 1. **A `"use client"` boundary set too high** — the single biggest cause of an oversized bundle in
    App Router apps. Push it to the leaf.

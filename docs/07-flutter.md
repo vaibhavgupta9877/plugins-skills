@@ -47,7 +47,7 @@ When `docs/product-direction.md` exists, `flutter-ui-craft` consumes Brand found
 **Does NOT own:** motion → `animate/flutter-motion-craft` + `flutter-animation-system`; app structure → `flutter-architecture`; visual review → `critique/ui-critique`.
 
 **Body must cover:**
-- **[R4] Read `/mnt/skills/public/frontend-design/SKILL.md` first.** It supplies aesthetic direction; this skill supplies Flutter execution. Default Material 3 with a seed colour is the Flutter equivalent of the templated look — say so explicitly and design past it.
+- **[R4] Invoke the `frontend-design` skill first.** It supplies aesthetic direction; this skill supplies Flutter execution. Default Material 3 with a seed colour is the Flutter equivalent of the templated look — say so explicitly and design past it.
 - **Centralised theme is non-negotiable.** All colour, type, spacing, radius, and elevation come from `ThemeData` extensions (`ThemeExtension<T>`). A hardcoded `Color(0xFF...)` or `EdgeInsets.all(16)` in a widget is a defect. This mirrors `web-ui/design-system`'s token layering — reference it for the concept, implement in Dart.
 - Typography: a named `TextTheme` with role names, not sizes at call sites. Custom fonts via `google_fonts` or bundled assets, with explicit fallbacks.
 - **Adaptive, not just responsive.** Three tiers: compact (<600dp, phone), medium (600–1024dp, tablet/small window), expanded (>1024dp, desktop). Navigation, density, and interaction change per tier — bottom nav → nav rail → nav drawer. Desktop adds hover states, right-click menus, keyboard shortcuts, tighter density, and resizable panes. A phone layout stretched to 1920px is the most common Flutter desktop failure.

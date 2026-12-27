@@ -1,6 +1,7 @@
 # Prisma patterns
 
-Working shapes for the four things that go wrong most often.
+Working shapes for the four things that go wrong most often. Syntax is Prisma 7 (and 6). Prisma 8
+renames the schema and query API; there, keep the rules and take the syntax from its docs.
 
 ---
 

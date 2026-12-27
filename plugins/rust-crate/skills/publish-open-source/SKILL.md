@@ -1,6 +1,6 @@
 ---
 name: publish-open-source
-description: Prepare and publish a Rust crate to crates.io — docs, README, licensing, semver, MSRV, CI, changelog, release process. Use before any publish. Do NOT use for the general prod readiness gate, that's secure-ship/prod-readiness-gate.
+description: Prepare and publish a Rust crate to crates.io — docs, README, licensing, semver, MSRV, CI, changelog, release process. Use before any publish. Do NOT use for the general prod readiness gate, that's secure-ship:prod-readiness-gate.
 ---
 
 # publish-open-source
@@ -9,9 +9,9 @@ description: Prepare and publish a Rust crate to crates.io — docs, README, lic
 - The publish pipeline, and everything an external consumer judges the crate by.
 
 ## Does not own
-- The go/no-go decision → `secure-ship/prod-readiness-gate` (that skill *calls* this one's checklist).
-- API design → `api-ergonomics`. API review → `critique/api-critique`.
-- Dependency risk → `secure-ship/dependency-audit`.
+- The go/no-go decision → `secure-ship:prod-readiness-gate` (that skill *calls* this one's checklist).
+- API design → `api-ergonomics`. API review → `critique:api-critique`.
+- Dependency risk → `secure-ship:dependency-audit`.
 
 ---
 
@@ -42,8 +42,8 @@ setup lines with `#`; never use `ignore`, which is untested and will rot.
 [package]
 name = "mycrate"
 version = "0.4.0"
-edition = "2021"
-rust-version = "1.75"                      # MSRV, and it is a promise
+edition = "2024"                           # needs 1.85+; an existing crate keeps its edition
+rust-version = "1.85"                      # MSRV, and it is a promise
 description = "One line, no marketing, says what it does."
 license = "MIT OR Apache-2.0"              # the ecosystem default; ship both LICENSE files
 repository = "https://github.com/you/mycrate"
@@ -98,7 +98,7 @@ cargo public-api diff --deny=all       # the full surface diff, reviewed by a hu
 
 **These tools do not catch behaviour changes.** A function that starts returning an error where it
 used to succeed is breaking, and no tool will tell you. Route the release through
-`critique/api-critique` for that pass.
+`critique:api-critique` for that pass.
 
 Before 1.0, `0.x.y` → `0.(x+1).0` is the breaking bump. **Reaching 1.0 is a commitment, not a
 milestone** — do not do it until the API has survived a real consumer.
@@ -159,8 +159,8 @@ Run it in this order, every time — `reference/release-checklist.md` is the cop
 5. **Tag** the release commit (`v0.4.0`) and push the tag.
 6. **`cargo publish`.**
 7. **Verify docs.rs built successfully** — check the build log on docs.rs, not just that the page
-   exists. **A docs.rs build failure cannot be retried by re-publishing the same version**; you must
-   publish a new patch version to fix it. This is the most common post-publish regret.
+   exists. An owner can trigger a rebuild from the crate's version list on crates.io, but **if the
+   cause is in the source, only a new patch version fixes it.** This is the most common post-publish regret.
 
 For a workspace, publish leaf crates first and wait for the index to update between each — a
 dependent crate published too early fails to resolve.
@@ -174,7 +174,7 @@ not remove the files, and anyone with a lockfile keeps building it.
 
 Therefore: **check for secrets in the package before publishing, not after.** A key in a test fixture
 shipped inside a `.crate` is public permanently, and the only remediation is rotating the credential.
-Step 4 above is that check — see `secure-ship/secrets-config`.
+Step 4 above is that check — see `secure-ship:secrets-config`.
 
 Yank when a version is genuinely broken or unsound, publish the fix immediately, and say why in the
 changelog. Yanking without a replacement strands consumers.

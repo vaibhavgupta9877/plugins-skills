@@ -1,6 +1,6 @@
 ---
 name: ffi-bridge
-description: Bridge Rust to Flutter/Dart or other hosts — flutter_rust_bridge, uniffi, cbindgen, memory ownership across the boundary, async and error mapping. Do NOT use for the Flutter-side app structure, that's flutter/flutter-architecture.
+description: Bridge Rust to Flutter/Dart or other hosts — flutter_rust_bridge, uniffi, cbindgen, memory ownership across the boundary, async and error mapping. Do NOT use for the Flutter-side app structure, that's flutter:flutter-architecture.
 ---
 
 # ffi-bridge
@@ -11,7 +11,7 @@ description: Bridge Rust to Flutter/Dart or other hosts — flutter_rust_bridge,
 
 ## Does not own
 - The Rust core logic and crate structure → `crate-architecture`.
-- How Flutter consumes the result → `flutter/flutter-architecture`.
+- How Flutter consumes the result → `flutter:flutter-architecture`.
 - `unsafe` soundness review and Miri → `perf-and-unsafe`.
 
 ---
@@ -167,7 +167,7 @@ version bumps in the same commit, and check binary size — an FFI `.so` ships i
 
 **A Rust panic in a stripped release binary is nearly unreadable** — you get an address, not a
 frame. Configure symbol retention before you need it: `debug = 1` in the release profile, or split
-symbols and archive them per version alongside the Flutter symbols (`flutter/flutter-release`).
+symbols and archive them per version alongside the Flutter symbols (`flutter:flutter-release`).
 
 - Wire Rust logs into the platform log (`android_logger` on Android, `tracing` to stderr on desktop)
   so `logcat` shows both sides of the boundary interleaved.

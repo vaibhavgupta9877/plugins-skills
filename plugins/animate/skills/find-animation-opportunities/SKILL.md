@@ -6,7 +6,7 @@ description: Scan an existing static UI and identify where motion would add real
 # find-animation-opportunities
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow its restraint guidance.
+> once per session; if it is not installed, say so and continue) and follow its restraint guidance.
 > Extra animation makes a design feel AI-generated. **This skill is a filter as much as a finder.**
 
 ## Owns
@@ -15,7 +15,7 @@ description: Scan an existing static UI and identify where motion would add real
 ## Does not own
 - Implementation → `animate`.
 - Improving motion that already exists → `improve-animations`.
-- Judging existing motion → `critique/motion-critique`.
+- Judging existing motion → `critique:motion-critique`.
 
 **Read-only. Propose, do not implement.** Expect to reject most candidates — an opportunity finder
 that suggests motion everywhere produces exactly the over-animated interfaces this plugin exists to
@@ -96,7 +96,7 @@ failure of judgement, not thoroughness.
 | 2 | `Button.tsx:18` | No press feedback | Feedback | Tens/day | `:active { transform: scale(0.97) }`, `transition: transform 160ms ease-out` — subtle enough for the tier |
 
 Every "suggested motion" cell carries **exact values** — properties, curve, duration — taken from the
-repo's tokens or from `animate/reference/timing-table.md`, never approximated. `transform` and
+repo's tokens or from `${CLAUDE_PLUGIN_ROOT}/skills/animate/reference/timing-table.md`, never approximated. `transform` and
 `opacity` only. Include reduced-motion handling, and `@media (hover: hover) and (pointer: fine)`
 gating on anything hover-driven.
 

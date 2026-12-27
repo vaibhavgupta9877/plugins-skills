@@ -11,9 +11,9 @@ description: Structure a Flutter application — layering, state management, dep
 
 ## Does not own
 - Visual and widget design → `flutter-ui-craft`.
-- Animation API → `flutter-animation-system`; motion taste → `animate/flutter-motion-craft`.
+- Animation API → `flutter-animation-system`; motion taste → `animate:flutter-motion-craft`.
 - Desktop platform specifics → `flutter-desktop-platform`.
-- Task plans and phased specs → `core-eng/spec-writer`.
+- Task plans and phased specs → `core-eng:spec-writer`.
 
 ---
 
@@ -25,7 +25,7 @@ there.
 - **Never silently pick Riverpod over Bloc, or `go_router` over Navigator 2.0 directly.** An existing
   choice, applied consistently, beats a better choice applied to 30% of the app.
 - If the project is new and the choice is genuinely open, **state the tradeoff and ask** — or hand
-  off to `core-eng/grill-me`.
+  off to `core-eng:grill-me`.
 - If the project is inconsistent, that inconsistency is the finding. Propose converging on the
   dominant approach, incrementally.
 
@@ -147,8 +147,8 @@ For mobile and desktop, **"it requires network" is a design decision that must b
 defaulted into.**
 
 Define three things explicitly:
-1. **The local store** — Drift (SQL, relational queries, migrations), Isar/Hive (fast key-value and
-   objects), or `sqflite`. Choose on query complexity and migration needs, not on benchmarks.
+1. **The local store** — Drift (SQL, relational queries, migrations), Hive/Isar via their maintained forks
+   `hive_ce`/`isar_community` (fast key-value and objects; the originals are abandoned), or `sqflite`. Choose on query complexity and migration needs, not on benchmarks.
 2. **The source-of-truth policy** — local-first (write local, sync up) or remote-first (cache reads).
    Local-first is what makes an app usable on a train; it is also considerably more work. Pick with
    the user.
@@ -179,9 +179,9 @@ Deep links and "open with" behaviour differ per platform — see `flutter-deskto
 Incremental, never a rewrite. Establish the convention, apply it to new features, and move existing
 code when you touch it for another reason. Sequence by pain: the feature edited weekly moves first.
 
-Planning documents and phased task lists belong to `core-eng/spec-writer`, not here.
+Planning documents and phased task lists belong to `core-eng:spec-writer`, not here.
 
 ## Sources
 Absorbed from `flutter-fullstack` (architecture rules; its PlannedTasks workflow now belongs to
-`core-eng/spec-writer`). Its hard defaults — Riverpod, GoRouter, Isar, a fixed package list — are
+`core-eng:spec-writer`). Its hard defaults — Riverpod, GoRouter, Isar, a fixed package list — are
 deliberately relaxed to "detect, then be consistent" per this plugin's convention-detection rule.

@@ -1,6 +1,6 @@
 ---
 name: deploy-observability
-description: Configure deployment, environments, CI, monitoring, and error tracking for the Next.js SaaS on Vercel or a portable alternative. Use for deploy config, not for release gating — that's secure-ship/prod-readiness-gate.
+description: Configure deployment, environments, CI, monitoring, and error tracking for the Next.js SaaS on Vercel or a portable alternative. Use for deploy config, not for release gating — that's secure-ship:prod-readiness-gate.
 ---
 
 # deploy-observability
@@ -10,9 +10,9 @@ description: Configure deployment, environments, CI, monitoring, and error track
 - Error tracking, logging, alerting, DB hosting and pooling.
 
 ## Does not own
-- Go/no-go release gating → `secure-ship/prod-readiness-gate`.
-- Front-end performance → `web-ui/web-performance`.
-- Secret values and env policy → `secure-ship/secrets-config`.
+- Go/no-go release gating → `secure-ship:prod-readiness-gate`.
+- Front-end performance → `web-ui:web-performance`.
+- Secret values and env policy → `secure-ship:secrets-config`.
 
 ---
 
@@ -77,7 +77,7 @@ decision at the time it is made.**
 |---|---|
 | Next.js build output (`output: "standalone"` → Docker) | **Vercel KV / Blob / Postgres** wrappers |
 | Prisma + any Postgres | **Vercel Cron** |
-| Auth.js | **Edge Middleware specifics** (runtime, geo/IP headers) |
+| Auth.js | **Proxy / Edge Middleware specifics** (runtime, geo/IP headers) |
 | Stripe | **ISR / `revalidateTag` semantics** at the platform level |
 | tRPC, React, Tailwind | **Function timeout and memory behaviour** |
 | Standard `fetch` caching | Image Optimization as a hosted service |
@@ -143,12 +143,13 @@ dashboard instead.
 **Serverless exhausts database connections by default** — each concurrent function invocation opens
 its own, and a modest traffic spike hits the connection limit while the database is otherwise idle.
 
-Use a pooler: **PgBouncer** (transaction mode), **Prisma Accelerate**, or the provider's built-in
+Use a pooler: **PgBouncer** (transaction mode) or the provider's built-in
 pooling (Neon, Supabase). Point `DATABASE_URL` at the pooled endpoint and `DIRECT_URL` at the direct
 one for migrations — Prisma needs both, and migrations cannot run through a transaction-mode pooler.
 
-Transaction-mode pooling disables prepared statements; add `pgbouncer=true` to the connection string
-so Prisma adapts.
+On Prisma 7 the pooled URL goes to the driver adapter and the direct URL to `prisma.config.ts`. On
+Prisma 6 and earlier both go in the `datasource` block, with `pgbouncer=true` on the pooled URL because
+transaction mode breaks prepared statements.
 
 ---
 

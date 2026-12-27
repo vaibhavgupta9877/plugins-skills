@@ -12,7 +12,7 @@ description: Audit a UI against WCAG 2.1 AA — contrast, keyboard navigation, f
 - Aesthetics, hierarchy, spacing → `ui-critique`.
 - Motion and reduced-motion judgement → `motion-critique`. **This skill defers on that overlap:**
   note it once and route it, do not double-report.
-- Fixing → `web-ui/*`, `flutter/flutter-ui-craft`.
+- Fixing → `web-ui/*`, `flutter:flutter-ui-craft`.
 
 **Findings only. This skill does not change code.**
 

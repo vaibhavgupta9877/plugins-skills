@@ -6,7 +6,7 @@ description: Review a UI screen, mockup, or component for hierarchy, spacing, ty
 # ui-critique
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. It is the source of
+> once per session; if it is not installed, say so and continue) and follow it. It is the source of
 > truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill judges
 > against that standard and never contradicts it.
 
@@ -19,7 +19,7 @@ description: Review a UI screen, mockup, or component for hierarchy, spacing, ty
 - Motion quality → `motion-critique`.
 - Accessibility conformance → `a11y-review`.
 - Interface wording → `copy-critique`.
-- Building the fix → `web-ui/*`, `flutter/flutter-ui-craft`.
+- Building the fix → `web-ui/*`, `flutter:flutter-ui-craft`.
 
 **This skill produces findings. It does not write production code.** If the user then says "fix it,"
 control passes to the relevant building skill.
@@ -75,7 +75,8 @@ Do not infer competing signatures or add token/documentation nits without visibl
 honest result is no finding, say so and stop.
 
 For marketing, portfolio, or "make it premium / not AI-looking" reviews, also run the 18-tell gate and
-scoring in `plugins/product-direction/skills/art-direction/reference/anti-slop.md` (count tells; 3+
+scoring in `product-direction:art-direction`'s `reference/anti-slop.md`; invoke that skill to reach the
+file, or say the gate was skipped if the plugin is not installed (count tells; 3+
 means the design language is underspecified — say so as one finding and route to `art-direction`
 rather than listing pixel fixes). The same evidence standard applies.
 

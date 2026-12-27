@@ -1,24 +1,24 @@
 ---
 name: flutter-motion-craft
-description: Use when deciding what to animate in Flutter and how it should feel. Do NOT use for Flutter animation APIs and mechanics — that's `flutter/flutter-animation-system`.
+description: Use when deciding what to animate in Flutter and how it should feel. Do NOT use for Flutter animation APIs and mechanics — that's `flutter:flutter-animation-system`.
 ---
 
 # flutter-motion-craft
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow its restraint guidance.
+> once per session; if it is not installed, say so and continue) and follow its restraint guidance.
 > Then load `animation-vocabulary` so the spec you produce is precise.
 
 ## Owns
 - Flutter motion **taste**: what deserves motion, how long, what it should feel like, per platform.
 
 ## Does not own
-- The API and controller mechanics → `flutter/flutter-animation-system`.
-- Judging existing motion → `critique/motion-critique`.
-- Widget styling and layout → `flutter/flutter-ui-craft`.
+- The API and controller mechanics → `flutter:flutter-animation-system`.
+- Judging existing motion → `critique:motion-critique`.
+- Widget styling and layout → `flutter:flutter-ui-craft`.
 
 **The boundary, stated plainly: this skill decides *what and how it feels*;
-`flutter/flutter-animation-system` implements it.** Both load when building a Flutter animation —
+`flutter:flutter-animation-system` implements it.** Both load when building a Flutter animation —
 craft decides, system implements. **If the `flutter` plugin is not enabled, say so and implement
 conservatively using implicit animations only.**
 
@@ -47,7 +47,7 @@ Escalate to an explicit `AnimationController` only for **orchestration** (severa
 timeline), **interruption control**, **reversal**, or a **driven sequence**. Escalate to a
 `SpringSimulation` when the user is dragging it.
 
-Hand the implementation to `flutter/flutter-animation-system` once you have decided.
+Hand the implementation to `flutter:flutter-animation-system` once you have decided.
 
 ---
 
@@ -56,7 +56,7 @@ Hand the implementation to `flutter/flutter-animation-system` once you have deci
 | Situation | Curve |
 |---|---|
 | Entrance | `Curves.easeOutCubic` |
-| Exit | `Curves.easeInCubic` (and shorter than the entrance) |
+| Exit | Decelerating, shorter than the entrance: `Curves.easeOutCubic` on a forward animation, `Curves.easeInCubic` as `reverseCurve` / `switchOutCurve` (those play backwards) |
 | Moving while present | `Curves.easeInOutCubic` |
 | Gesture-driven | `SpringSimulation`, not a curve |
 | Continuous / looping | `Curves.linear` |
@@ -135,7 +135,7 @@ A short motion spec, then hand off:
 
 | Surface | Trigger | Purpose | Android | Desktop | API |
 |---|---|---|---|---|---|
-| Detail open | Tap card | Spatial consistency | Container transform, 300ms `easeOutCubic` | 220ms, no bounce | `flutter/flutter-animation-system` |
+| Detail open | Tap card | Spatial consistency | Container transform, 300ms `easeOutCubic` | 220ms, no bounce | `flutter:flutter-animation-system` |
 
 Then the restraint check: if the spec has more than one animated moment per screen, justify each or
 cut it. When the honest answer is that a screen needs no motion, say so.

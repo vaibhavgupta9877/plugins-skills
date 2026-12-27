@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a diff, PR, or changeset for correctness, regressions, and structural problems. Do NOT use to audit a whole system's design — that's critique/architecture-critique.
+description: Review a diff, PR, or changeset for correctness, regressions, and structural problems. Do NOT use to audit a whole system's design — that's critique:architecture-critique.
 ---
 
 # code-review
@@ -11,10 +11,10 @@ description: Review a diff, PR, or changeset for correctness, regressions, and s
 - Calling out what the diff should have included and didn't.
 
 ## Does not own
-- Holistic architecture audits with no diff → `critique/architecture-critique`.
-- Security threat modelling → `secure-ship/threat-model`.
-- Public API shape and ergonomics → `critique/api-critique`.
-- Release gating → `secure-ship/prod-readiness-gate`.
+- Holistic architecture audits with no diff → `critique:architecture-critique`.
+- Security threat modelling → `secure-ship:threat-model`.
+- Public API shape and ergonomics → `critique:api-critique`.
+- Release gating → `secure-ship:prod-readiness-gate`.
 
 ---
 

@@ -1,15 +1,15 @@
 ---
 name: motion-critique
-description: Review existing animations for timing, easing, purpose, choreography, and performance. Use to judge motion that already exists. Do NOT use to add or improve animation — that's animate/improve-animations.
+description: Review existing animations for timing, easing, purpose, choreography, and performance. Use to judge motion that already exists. Do NOT use to add or improve animation — that's animate:improve-animations.
 ---
 
 # motion-critique
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) — specifically its restraint
+> once per session; if it is not installed, say so and continue) — specifically its restraint
 > guidance. Extra animation is a primary AI-generated tell. Judge against that standard.
 
-Then load `animate/animation-vocabulary` for shared terminology, so findings are precise ("`ease-in`
+Then load `animate:animation-vocabulary` for shared terminology, so findings are precise ("`ease-in`
 on an exit" ) rather than vague ("feels off"). If the `animate` plugin is not enabled, say so and use
 the terms defined below anyway.
 
@@ -17,12 +17,12 @@ the terms defined below anyway.
 - Judging motion quality across web and Flutter.
 
 ## Does not own
-- Creating motion → `animate/animate`, `animate/scroll-motion`.
-- Fixing existing motion → `animate/improve-animations`.
-- Finding where motion is missing → `animate/find-animation-opportunities`.
+- Creating motion → `animate:animate`, `animate:scroll-motion`.
+- Fixing existing motion → `animate:improve-animations`.
+- Finding where motion is missing → `animate:find-animation-opportunities`.
 
 **This skill produces findings. It does not change code.** If the user says "fix it," hand off to
-`animate/improve-animations`.
+`animate:improve-animations`.
 
 ---
 

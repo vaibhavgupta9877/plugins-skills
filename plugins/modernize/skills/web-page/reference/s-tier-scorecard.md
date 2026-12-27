@@ -19,9 +19,9 @@ at 3 for marketing surfaces (at least 2 for in-app screens, where restraint *is*
 
 | Gate | Pass condition | Checked by |
 |---|---|---|
-| G1 Accessibility | Zero WCAG 2.1 AA failures; keyboard path complete; focus visible; reduced-motion honoured | `critique/a11y-review` |
-| G2 Performance | Mobile LCP < 2.5s, CLS < 0.1, INP < 200ms (field p75 when available, else throttled lab — say which); initial JS < 200KB gz | `web-ui/web-performance` |
-| G3 Honest proof | No fabricated stat, logo, testimonial, or customer; placeholders flagged | `web-ui/landing-page-craft` §4 |
+| G1 Accessibility | Zero WCAG 2.1 AA failures; keyboard path complete; focus visible; reduced-motion honoured | `critique:a11y-review` |
+| G2 Performance | Mobile LCP < 2.5s, CLS < 0.1, INP < 200ms (field p75 when available, else throttled lab — say which); initial JS < 200KB gz | `web-ui:web-performance` |
+| G3 Honest proof | No fabricated stat, logo, testimonial, or customer; placeholders flagged | `web-ui:landing-page-craft` §4 |
 | G4 Preservation | Every Phase 0 preservation item confirmed intact | this skill |
 | G5 No regressions | Every Phase 1 "what is working" item still works; no new `blocking` findings | re-run lenses |
 

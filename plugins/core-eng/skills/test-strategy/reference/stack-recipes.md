@@ -8,7 +8,7 @@ a migration target for a repo that already has tests.
 ## Flutter
 
 **Deps** (`dev_dependencies`): `flutter_test`, `integration_test` (sdk), `mocktail`,
-`golden_toolkit` (optional, for device-size goldens).
+`alchemist` (optional, for goldens; `golden_toolkit` is discontinued).
 
 **Layout**
 ```

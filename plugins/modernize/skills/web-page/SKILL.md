@@ -1,12 +1,12 @@
 ---
 name: web-page
-description: Use when modernizing an existing web page or app screen end-to-end to S-tier — audit, direction, rebuild, verify. Do NOT use for a single discipline (landing-page-craft, design-system, critique/*) or Flutter (modernize/flutter-screen).
+description: Use when modernizing an existing web page or app screen end-to-end to S-tier — audit, direction, rebuild, verify. Do NOT use for a single discipline (landing-page-craft, design-system, critique/*) or Flutter (modernize:flutter-screen).
 ---
 
-# modernize/web-page
+# modernize:web-page
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. It is the source of
+> once per session; if it is not installed, say so and continue) and follow it. It is the source of
 > truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill only
 > sequences the other skills on top of it and never contradicts it.
 
@@ -19,11 +19,11 @@ description: Use when modernizing an existing web page or app screen end-to-end 
 ## Does not own
 Every discipline is delegated. This skill never re-states their rules; it calls them.
 - Brand, design language, surface brief → `product-direction/*`. Reference study → host `tastemaker`.
-- Tokens → `web-ui/design-system`. Page structure and conversion → `web-ui/landing-page-craft`.
-  App screens → `web-ui/web-design-engineering`. Copy → `web-ui/ux-copy`. Perf → `web-ui/web-performance`.
-- Interaction states → `animate/design-engineering`. Motion → `animate/*`.
+- Tokens → `web-ui:design-system`. Page structure and conversion → `web-ui:landing-page-craft`.
+  App screens → `web-ui:web-design-engineering`. Copy → `web-ui:ux-copy`. Perf → `web-ui:web-performance`.
+- Interaction states → `animate:design-engineering`. Motion → `animate/*`.
 - Judgement → `critique/*`. Diff review, tests, commits → `core-eng/*`. Ship gate → `secure-ship/*`.
-- Flutter → `modernize/flutter-screen`. Building a brand-new page from nothing → `landing-page-craft`.
+- Flutter → `modernize:flutter-screen`. Building a brand-new page from nothing → `landing-page-craft`.
 
 **How to call a skill:** use the Skill tool with its qualified name (`critique:ui-critique`). Load
 each skill only in the phase that needs it — never all at once. If a plugin is not enabled, say so,
@@ -108,7 +108,7 @@ Order matters: each step consumes the one before it.
    loading, error on everything interactive.
 5. **Motion** — `animate:find-animation-opportunities` to choose (expect to reject most), then
    `animate:animate` / `animate:scroll-motion` to build. One signature moment per page. Signature tier
-   reads `plugins/animate/skills/scroll-motion/reference/award-grade-choreography.md`.
+   reads `reference/award-grade-choreography.md` in `animate:scroll-motion`.
 6. **Modern platform pass** — apply `reference/modern-web-platform.md`: features that replace JS or
    hacks, each as progressive enhancement with a fallback.
 7. **Performance + SEO** — `web-ui:web-performance` to hit budgets; SEO baseline from
@@ -155,4 +155,4 @@ Re-check the preservation list after steps 2, 3, and 7.
 ## Sources
 Orchestrates this marketplace's `product-direction`, `web-ui`, `animate`, `critique`, `core-eng`, and
 `secure-ship` skills; `frontend-design` (Anthropic). Scorecard bars derive from WCAG 2.1 AA, Core Web
-Vitals thresholds, and `art-direction/reference/anti-slop.md`.
+Vitals thresholds, and `product-direction:art-direction`'s anti-slop gate.

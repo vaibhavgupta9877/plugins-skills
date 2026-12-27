@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: Design the shape of new API surfaces — tRPC router structure, REST route handlers, webhooks, error contracts, versioning. Do NOT use to review an existing API, that's critique/api-critique.
+description: Design the shape of new API surfaces — tRPC router structure, REST route handlers, webhooks, error contracts, versioning. Do NOT use to review an existing API, that's critique:api-critique.
 ---
 
 # api-design
@@ -10,7 +10,7 @@ description: Design the shape of new API surfaces — tRPC router structure, RES
 
 ## Does not own
 - Implementation → `trpc-prisma-patterns`.
-- Reviewing an existing surface → `critique/api-critique`.
+- Reviewing an existing surface → `critique:api-critique`.
 - Auth and entitlement design → `auth-and-billing`.
 
 ---
@@ -111,7 +111,7 @@ bulk means N round-trips in production first.
 - Additive changes are safe; removing a field, tightening validation, or changing an error code is
   breaking — including making a previously optional Zod input required.
 - For external surfaces, decide the deprecation policy at design time: how long an old version lives,
-  how consumers are told. Route the surface through `critique/api-critique` before it goes public.
+  how consumers are told. Route the surface through `critique:api-critique` before it goes public.
 
 ---
 
@@ -119,8 +119,8 @@ bulk means N round-trips in production first.
 
 Name the approach explicitly at design time — this is where "we'll figure it out" costs the most.
 
-**The Vercel constraint is real:** serverless functions have an execution timeout (seconds to a
-couple of minutes depending on plan and runtime). Report generation, bulk import, video processing,
+**The Vercel constraint is real:** functions have a maximum duration (300s by default with fluid
+compute, up to 800s on Pro and Enterprise via `maxDuration`; check the current limits). Report generation, bulk import, video processing,
 and large exports will exceed it, and the failure mode is a truncated response with no error you can
 catch.
 

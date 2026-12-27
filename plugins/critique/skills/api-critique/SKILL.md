@@ -11,10 +11,10 @@ description: Review a public API surface — REST/tRPC endpoints, Rust crate pub
 - What is exported that should not be.
 
 ## Does not own
-- Designing a new API → `next-saas/api-design`, `rust-crate/api-ergonomics`.
+- Designing a new API → `next-saas:api-design`, `rust-crate:api-ergonomics`.
 - Internal structure and layering → `architecture-critique`.
-- Implementation correctness → `core-eng/code-review`.
-- Auth and abuse → `secure-ship/threat-model`.
+- Implementation correctness → `core-eng:code-review`.
+- Auth and abuse → `secure-ship:threat-model`.
 
 **Findings only. No code written.**
 
@@ -92,7 +92,7 @@ Every `pub` item is a permanent commitment. Flag specifically:
 - **Input schemas that accept more than the procedure uses** — a pass-through object, a `z.any()`, or
   a field the handler ignores. Each is an invitation to send something unexpected.
 - **An input that accepts a tenant or org id from the client.** Flag this as `blocking` and route it
-  to `secure-ship/threat-model` and `next-saas/trpc-prisma-patterns` — it is the IDOR shape.
+  to `secure-ship:threat-model` and `next-saas:trpc-prisma-patterns` — it is the IDOR shape.
 - **Mutations that return nothing useful.** Returning the updated entity saves the client a
   round-trip and an invalidation.
 - Error codes used consistently: `UNAUTHORIZED` vs `FORBIDDEN` vs `NOT_FOUND` mean different things

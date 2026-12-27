@@ -94,43 +94,57 @@ Check contrast in **both** themes: body text 4.5:1, large text and UI boundaries
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
+// `@theme` tokens generate utilities: --radius-input → rounded-input, --color-accent → bg-accent.
+
 const button = cva(
   // base: every variant shares these — including all five states
-  "inline-flex items-center justify-center gap-2 rounded-[--radius-input] " +
+  "inline-flex items-center justify-center gap-2 rounded-input " +
     "font-medium select-none whitespace-nowrap " +
-    "transition-[transform,background-color,opacity] duration-[--duration-fast] ease-[--ease-out] " +
+    "transition-[transform,background-color,opacity] duration-(--duration-fast) ease-out " +
     "active:scale-[0.97] " +
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[--color-accent] focus-visible:ring-offset-2 " +
+    "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 " +
     "disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        primary:   "bg-[--color-accent] text-[--color-on-accent] hover:bg-[--color-accent-hover]",
-        secondary: "bg-[--color-surface-raised] text-[--color-text] hover:brightness-95",
-        ghost:     "bg-transparent text-[--color-text] hover:bg-[--color-surface-raised]",
-        danger:    "bg-[--color-danger] text-white hover:brightness-95",
+        primary:   "bg-accent text-on-accent hover:bg-accent-hover",
+        secondary: "bg-surface-raised text-text hover:brightness-95",
+        ghost:     "bg-transparent text-text hover:bg-surface-raised",
+        danger:    "bg-danger text-white hover:brightness-95",
       },
       size: {
-        sm: "h-8  px-3 text-[--text-caption]",
-        md: "h-10 px-4 text-[--text-body]",
-        lg: "h-12 px-6 text-[--text-body]",
+        sm: "h-8  px-3 text-caption",
+        md: "h-10 px-4 text-body",
+        lg: "h-12 px-6 text-body",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
 );
 
-type ButtonProps = React.ComponentPropsWithoutRef<"button"> & VariantProps<typeof button>;
+// React 19: `ref` is an ordinary prop, already in ComponentProps. On React 18, use forwardRef.
+type ButtonProps = React.ComponentProps<"button"> & VariantProps<typeof button>;
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, type = "button", ...props }, ref) => (
-    <button ref={ref} type={type} className={cn(button({ variant, size }), className)} {...props} />
-  ),
-);
-Button.displayName = "Button";
+export function Button({ className, variant, size, type = "button", ...props }: ButtonProps) {
+  return <button type={type} className={cn(button({ variant, size }), className)} {...props} />;
+}
 ```
 
-The four things that make this reusable rather than a fork magnet: `forwardRef`, `className` merged
+**Teach `tailwind-merge` your type scale**, or it reads `text-body` as a colour and silently drops
+`text-on-accent`:
+
+```ts
+// lib/utils.ts
+import { clsx, type ClassValue } from "clsx";
+import { extendTailwindMerge } from "tailwind-merge";
+
+const twMerge = extendTailwindMerge({
+  extend: { theme: { text: ["display", "heading-1", "heading-2", "body", "caption"] } },
+});
+export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+```
+
+The four things that make this reusable rather than a fork magnet: `ref` passed through, `className` merged
 last, native props spread, and a `type` default so it never accidentally submits a form.
 
 ---
@@ -139,13 +153,13 @@ last, native props spread, and a `type` default so it never accidentally submits
 
 ```tsx
 function Card({ className, ...p }: React.ComponentPropsWithoutRef<"div">) {
-  return <div className={cn("rounded-[--radius-card] border border-[--color-border] bg-[--color-surface] shadow-[--shadow-raised]", className)} {...p} />;
+  return <div className={cn("rounded-card border border-border bg-surface shadow-raised", className)} {...p} />;
 }
-Card.Header = function CardHeader(p: React.ComponentPropsWithoutRef<"div">) {
-  return <div className={cn("p-5 pb-3", p.className)} {...p} />;
+Card.Header = function CardHeader({ className, ...p }: React.ComponentPropsWithoutRef<"div">) {
+  return <div className={cn("p-5 pb-3", className)} {...p} />;
 };
-Card.Body = function CardBody(p: React.ComponentPropsWithoutRef<"div">) {
-  return <div className={cn("p-5 pt-0", p.className)} {...p} />;
+Card.Body = function CardBody({ className, ...p }: React.ComponentPropsWithoutRef<"div">) {
+  return <div className={cn("p-5 pt-0", className)} {...p} />;
 };
 ```
 
@@ -158,12 +172,16 @@ props accumulate until the component has fifteen of them and no clear shape.
 
 Make the rules mechanical rather than remembered:
 
-```jsonc
-// .eslintrc — no raw hex in JSX/TS
-"no-restricted-syntax": [
-  "warn",
-  { "selector": "Literal[value=/#[0-9a-fA-F]{3,8}/]", "message": "Use a semantic token." }
-]
+```js
+// eslint.config.mjs — no raw hex in JSX/TS
+{
+  rules: {
+    "no-restricted-syntax": [
+      "warn",
+      { selector: "Literal[value=/#[0-9a-fA-F]{3,8}/]", message: "Use a semantic token." },
+    ],
+  },
+}
 ```
 
 - `prettier-plugin-tailwindcss` for class order, so diffs stay readable.

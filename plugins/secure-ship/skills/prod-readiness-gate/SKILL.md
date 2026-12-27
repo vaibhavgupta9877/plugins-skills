@@ -10,9 +10,9 @@ description: Run the pre-release checklist for a Flutter app, Rust crate, or Nex
 - The per-stack ship checklist and the evidence for each item.
 
 ## Does not own
-- How to build/sign/upload the artifact → `flutter/flutter-release`,
-  `rust-crate/publish-open-source`, `next-saas/deploy-observability`.
-- Diff review → `core-eng/code-review`. Attack surface → `threat-model`.
+- How to build/sign/upload the artifact → `flutter:flutter-release`,
+  `rust-crate:publish-open-source`, `next-saas:deploy-observability`.
+- Diff review → `core-eng:code-review`. Attack surface → `threat-model`.
 - Dependency findings → `dependency-audit` (this gate consumes its result).
 
 ---

@@ -14,7 +14,7 @@ description: Identify what an attacker would target in a feature and what breaks
 - Dependency CVEs and licences → `dependency-audit`.
 - Secret storage, env vars, config → `secrets-config`.
 - Release go/no-go → `prod-readiness-gate`.
-- Diff-level security regressions → `core-eng/code-review`.
+- Diff-level security regressions → `core-eng:code-review`.
 
 ---
 

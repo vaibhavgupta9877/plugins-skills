@@ -1,6 +1,6 @@
 ---
 name: test-strategy
-description: Decide what to test at which layer, and write the tests. Covers unit, integration, and end-to-end across Flutter, Rust, and Next.js. Do NOT use for manual QA checklists or prod readiness — that's secure-ship/prod-readiness-gate.
+description: Decide what to test at which layer, and write the tests. Covers unit, integration, and end-to-end across Flutter, Rust, and Next.js. Do NOT use for manual QA checklists or prod readiness — that's secure-ship:prod-readiness-gate.
 ---
 
 # test-strategy
@@ -10,8 +10,8 @@ description: Decide what to test at which layer, and write the tests. Covers uni
 - Coverage judgement; e2e flow selection; flake elimination.
 
 ## Does not own
-- Release gating and manual QA checklists → `secure-ship/prod-readiness-gate`.
-- Performance benchmarking → `rust-crate/perf-and-unsafe`, `web-ui/web-performance`.
+- Release gating and manual QA checklists → `secure-ship:prod-readiness-gate`.
+- Performance benchmarking → `rust-crate:perf-and-unsafe`, `web-ui:web-performance`.
 - Reviewing someone else's tests in a diff → `code-review`.
 
 ---
@@ -44,7 +44,7 @@ test on the real target (Android / Windows / Linux), not a mock.
 **Rust** — `#[cfg(test)]` modules for units, `tests/` for integration against the public
 API only, `proptest` for invariants ("round-trip never loses data", "sort output is
 ordered"), doctests as executable public-API contracts. If a doctest is hard to write, the
-API is hard to use — that is a finding for `critique/api-critique`.
+API is hard to use — that is a finding for `critique:api-critique`.
 
 **Next.js / T3** — Vitest for units, React Testing Library for components (query by role
 and text, never by class), Playwright for e2e, direct tRPC procedure calls for API-layer

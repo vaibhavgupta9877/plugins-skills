@@ -1,12 +1,12 @@
 ---
 name: animate
-description: Design and implement motion for a UI element or interaction — timing, easing, springs, transforms. The default entry point for adding animation. Do NOT use to review existing motion — that's critique/motion-critique.
+description: Design and implement motion for a UI element or interaction — timing, easing, springs, transforms. The default entry point for adding animation. Do NOT use to review existing motion — that's critique:motion-critique.
 ---
 
 # animate
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. It is the source of
+> once per session; if it is not installed, say so and continue) and follow it. It is the source of
 > truth for aesthetic direction and restraint. **Its warning that extra animation makes a design feel
 > AI-generated is the counterweight to this entire plugin.** This skill never contradicts it.
 
@@ -19,8 +19,8 @@ description: Design and implement motion for a UI element or interaction — tim
 - Finding where motion is missing → `find-animation-opportunities`.
 - Fixing motion that already exists → `improve-animations`.
 - Scroll-linked motion → `scroll-motion`.
-- Flutter motion → `flutter-motion-craft` (taste) + `flutter/flutter-animation-system` (API).
-- Judging motion → `critique/motion-critique`.
+- Flutter motion → `flutter-motion-craft` (taste) + `flutter:flutter-animation-system` (API).
+- Judging motion → `critique:motion-critique`.
 
 Run the sequence **in order**. Steps 1 and 2 gate everything: do not reach for a curve before you
 know whether it animates at all.

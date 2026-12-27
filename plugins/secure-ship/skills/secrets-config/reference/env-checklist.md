@@ -11,19 +11,19 @@ conventions; do not impose these files on a repo that already has a working sche
 
 ```ts
 import { createEnv } from "@t3-oss/env-nextjs";
-import { z } from "zod";
+import { z } from "zod";   // Zod 4; on 3 use z.string().url()
 
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]),
-    DATABASE_URL: z.string().url(),
+    DATABASE_URL: z.url(),
     AUTH_SECRET: z.string().min(32),
     STRIPE_SECRET_KEY: z.string().startsWith("sk_"),
     STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_"),
   },
   client: {
     // public identifiers only — inlined into the browser bundle forever
-    NEXT_PUBLIC_APP_URL: z.string().url(),
+    NEXT_PUBLIC_APP_URL: z.url(),
   },
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
@@ -61,7 +61,8 @@ NEXT_PUBLIC_APP_URL=
 Compile-time values are **public**. Use `--dart-define-from-file` for build config
 (base URLs, flavour names, public SDK ids) — never for anything privileged.
 
-`config/dev.json` (committed), `config/prod.json` (committed — public values only):
+`config/*.json` is gitignored and written by CI; commit `config/example.json` with dummy values.
+Public values only, even so:
 
 ```json
 { "API_BASE_URL": "https://api.example.com", "FLAVOR": "prod", "SENTRY_DSN": "https://...@o0.ingest.sentry.io/0" }
@@ -78,11 +79,12 @@ const apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 User tokens at rest:
 
 ```dart
-const storage = FlutterSecureStorage(
-  aOptions: AndroidOptions(encryptedSharedPreferences: true),
-);
+const storage = FlutterSecureStorage();   // 10+ encrypts by default
 await storage.write(key: 'refresh_token', value: token);
 ```
+
+`encryptedSharedPreferences` is deprecated in 10 and removed in 11. An app that shipped with it must
+release on 10 first, which migrates stored values; jumping straight to 11 loses them.
 
 Desktop config path — never beside the executable:
 

@@ -190,7 +190,8 @@ StartupWMClass=your_app
 access and no arbitrary filesystem reads.
 
 **glibc:** build inside an old container (e.g. `ubuntu:20.04`) to support older LTS releases. A
-binary built on a current distro will not start on an older one.
+binary built on a current distro will not start on an older one. 20.04 is the oldest Ubuntu Flutter
+supports but is past standard support; move to `ubuntu:22.04` once you no longer ship to it.
 
 ---
 
@@ -206,8 +207,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: "17" }
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
@@ -228,31 +229,31 @@ jobs:
           flutter build appbundle --release --flavor prod \
             --dart-define-from-file=config/prod.json \
             --obfuscate --split-debug-info=build/symbols/android
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: android-symbols-${{ github.ref_name }}     # keep these; crashes are unreadable without them
           path: build/symbols/android
           retention-days: 365
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: android-aab, path: build/app/outputs/bundle/prodRelease/*.aab }
 
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       - run: flutter pub get
       - run: flutter build windows --release --dart-define-from-file=config/prod.json
       - run: dart run msix:create --release
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: windows-msix, path: build/windows/x64/runner/Release/*.msix }
 
   linux:
     runs-on: ubuntu-latest
     container: ubuntu:20.04          # oldest supported glibc
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           apt-get update && apt-get install -y \
             clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev curl git unzip xz-utils
@@ -261,7 +262,7 @@ jobs:
       - run: flutter pub get
       - run: flutter build linux --release --dart-define-from-file=config/prod.json
       - run: ldd build/linux/x64/release/bundle/your_app | grep "not found" && exit 1 || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: linux-bundle, path: build/linux/x64/release/bundle }
 ```
 
@@ -281,4 +282,4 @@ git status --porcelain                # clean
 rg -n "TODO|FIXME|print\(" lib/       # nothing embarrassing shipping
 ```
 
-Then run `secure-ship/prod-readiness-gate` — that skill, not this one, decides whether to ship.
+Then run `secure-ship:prod-readiness-gate` — that skill, not this one, decides whether to ship.

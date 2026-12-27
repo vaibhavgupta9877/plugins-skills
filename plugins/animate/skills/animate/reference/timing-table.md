@@ -46,7 +46,7 @@ Built-in `ease-out` is too weak for a deliberate animation. Use the custom curve
 
 **Marketing / editorial surfaces** add signature curves when the project's `Design language` names
 them (observed on 2026 award sites; see
-`plugins/product-direction/skills/art-direction/reference/design-language-2026.md` §6):
+`reference/design-language-2026.md` §6 in the `product-direction:art-direction` skill):
 
 ```css
 --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);     /* headline line reveals, page transitions */

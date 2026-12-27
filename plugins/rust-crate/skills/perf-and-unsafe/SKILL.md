@@ -1,6 +1,6 @@
 ---
 name: perf-and-unsafe
-description: Profile, benchmark, and optimise Rust code, and review unsafe blocks for soundness. Use when performance is measurably a problem or unsafe is involved. Do NOT use for general code review — that's core-eng/code-review.
+description: Profile, benchmark, and optimise Rust code, and review unsafe blocks for soundness. Use when performance is measurably a problem or unsafe is involved. Do NOT use for general code review — that's core-eng:code-review.
 ---
 
 # perf-and-unsafe
@@ -10,7 +10,7 @@ description: Profile, benchmark, and optimise Rust code, and review unsafe block
 
 ## Does not own
 - Async concurrency design and blocking-in-async → `async-services`.
-- General code review → `core-eng/code-review`.
+- General code review → `core-eng:code-review`.
 - Crate structure and where `unsafe` lives → `crate-architecture`.
 
 ---

@@ -13,6 +13,12 @@ In Claude Code, add this marketplace and install the always-on plugins:
 /plugin install critique@gupta-skills
 ```
 
+The UI skills take their aesthetic direction from Anthropic's `frontend-design` plugin. Install it too:
+
+```text
+/plugin install frontend-design@claude-plugins-official
+```
+
 Install the stack-specific plugins that fit the project:
 
 ```text

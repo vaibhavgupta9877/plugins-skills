@@ -23,9 +23,11 @@ This is the single biggest defence against the collision problem that broke the 
 **R3 — Every skill body opens with an Owns / Does not own block.** Two short lists. No exceptions.
 
 **R4 — Do not duplicate `frontend-design`.**
-Every UI-facing skill (all of `web-ui`, all of `animate`, `ui-critique`, `motion-critique`, `flutter-ui-craft`, `product-direction/experience-direction`, `product-direction/art-direction`, and both `modernize` skills) must open its body with:
+Every skill that makes or judges an aesthetic choice (`web-ui` except `web-performance`, `animate` except `animation-vocabulary`, `ui-critique`, `motion-critique`, `flutter-ui-craft`, `product-direction/experience-direction`, `product-direction/art-direction`, and both `modernize` skills) must open its body with:
 
-> Before doing anything else, read `/mnt/skills/public/frontend-design/SKILL.md` and follow it. It is the source of truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds stack-specific execution on top of it and never contradicts it.
+> **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`; once per session; if it is not installed, say so and continue) and follow it. It is the source of truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds stack-specific execution on top of it and never contradicts it.
+
+Do not point at a filesystem path for it: where a plugin is installed varies by machine.
 
 Do not copy its rules inline. Duplicated rules drift.
 
@@ -49,8 +51,14 @@ Also disable the `design:` plugin — `critique` and `web-ui` replace it entirel
 **R7 — External sources are fetched, not trusted.**
 Where a spec lists a source URL, fetch it and distil. Take the *concepts and heuristics*, not the prose. Do not vendor another repo's SKILL.md verbatim — licences differ and their file sizes will blow R1. Credit sources in a `## Sources` footer line.
 
-**R8 — Cross-plugin references use paths, not copies.**
-If `flutter-motion-craft` needs vocabulary from `animation-vocabulary`, it points at the path. Never inlines.
+**R8 — Cross-skill references use invocable names, not copies.**
+Skill text names another skill as `plugin:skill` (`critique:ui-critique`), the form the Skill tool accepts. Never inline its content.
+- Another plugin's reference file: name the owning skill and the file (`reference/anti-slop.md` in `product-direction:art-direction`). A repo path such as `plugins/...` does not exist once installed.
+- A sibling skill's file in the same plugin: `${CLAUDE_PLUGIN_ROOT}/skills/<skill>/reference/<file>.md`. This is substituted in `SKILL.md` only, not in reference files.
+- In these `docs/` specs, `plugin/skill` still means the folder.
+
+**R9 — Version-sensitive facts name their version.**
+Write "`preload` (`priority` before Next.js 16)", not a bare API name, and check it against the current docs when editing. Bump `version` in `plugin.json` with every change, or installed copies stay on the old one.
 
 ---
 
@@ -138,7 +146,7 @@ For each plugin, confirm:
 - [ ] Every `description` states both a positive and a negative trigger.
 - [ ] No two skills across all 10 plugins claim the same trigger phrase.
 - [ ] Every body has Owns / Does not own.
-- [ ] Every UI-facing skill has the R4 `frontend-design` directive as its first instruction.
+- [ ] Every skill covered by R4 has the `frontend-design` directive as its first instruction.
 - [ ] No `SKILL.md` exceeds 200 lines. Report actual line counts in a table.
 - [ ] Every `Absorb:` source was read before the new skill was written.
 - [ ] Nothing deleted yet — present the deletion list to the user for approval.

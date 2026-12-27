@@ -8,7 +8,7 @@ Treat every item here as blocking unless stated otherwise.
 - [ ] `cargo package --list` reviewed — nothing secret, nothing huge, nothing accidental.
       Fix with `include`/`exclude` in `Cargo.toml`, not by hoping.
 - [ ] Version bumped and the git tag matches it.
-- [ ] `CARGO_REGISTRY_TOKEN` comes from CI secrets, never a shared machine's credentials file.
+- [ ] Publishing uses trusted publishing, or `CARGO_REGISTRY_TOKEN` comes from CI secrets, never a shared machine's credentials file.
 - [ ] Crate name is one you are willing to own permanently — squatting rules make it final.
 
 ## Docs

@@ -5,7 +5,8 @@ description: Use when a site or product needs a distinctive, award-grade design 
 
 # art-direction
 
-> Before doing anything else, read `/mnt/skills/public/frontend-design/SKILL.md` (or invoke the `frontend-design` skill) and follow it. It is the source of truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds a recorded, product-specific design language on top of it and never contradicts it.
+> **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
+> once per session; if it is not installed, say so and continue) and follow it. It is the source of truth for aesthetic direction, typography, palette, restraint, and interface copy. This skill adds a recorded, product-specific design language on top of it and never contradicts it.
 
 ## Owns
 - The **design language** for a product or site: one premise, and the type, colour, layout, imagery, motion, and interaction grammar that express it.
@@ -14,7 +15,7 @@ description: Use when a site or product needs a distinctive, award-grade design 
 ## Does not own
 - Brand facts and claims → `brand-foundation`. Per-surface journey and hierarchy → `experience-direction`.
 - URL/screenshot study → host skill `tastemaker`, when available.
-- Tokens → `web-ui/design-system`. Page build → `web-ui/landing-page-craft`, `web-ui/web-design-engineering`, `flutter/flutter-ui-craft`. Motion build → `animate/*`. Review → `critique/*`.
+- Tokens → `web-ui:design-system`. Page build → `web-ui:landing-page-craft`, `web-ui:web-design-engineering`, `flutter:flutter-ui-craft`. Motion build → `animate/*`. Review → `critique/*`.
 
 ## Core principle
 
@@ -34,7 +35,7 @@ description: Use when a site or product needs a distinctive, award-grade design 
    - **Interaction signature** — cursor, hover language, one optional *toy* (drag, theme switch, physics) that expresses the premise.
    - **Voice hooks** — label and microcopy patterns that match the premise (coordinates, notation, indices).
 5. **Budget the spectacle.** One signature moment per page; WebGL/3D only when it explains or atmospheres the subject and has a static fallback; a smooth-scroll engine only for narrative marketing surfaces. Frequent-use product UI inherits type, colour, and voice — not the theatre.
-6. **Write the artifact** (below) into `docs/product-direction.md`, then hand off: tokens → `design-system`, pages → `landing-page-craft`, motion → `animate/scroll-motion` / `animate/animate`, review → `critique/ui-critique`.
+6. **Write the artifact** (below) into `docs/product-direction.md`, then hand off: tokens → `design-system`, pages → `landing-page-craft`, motion → `animate:scroll-motion` / `animate:animate`, review → `critique:ui-critique`.
 
 ## Required artifact
 

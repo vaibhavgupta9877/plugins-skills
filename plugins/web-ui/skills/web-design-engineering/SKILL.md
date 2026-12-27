@@ -6,7 +6,7 @@ description: Build application UI screens and components in Next.js + Tailwind +
 # web-design-engineering
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. This skill adds
+> once per session; if it is not installed, say so and continue) and follow it. This skill adds
 > Next.js and Tailwind execution on top of its aesthetic direction and never contradicts it.
 
 ## Owns
@@ -16,7 +16,7 @@ description: Build application UI screens and components in Next.js + Tailwind +
 ## Does not own
 - Tokens and the component system → `design-system`.
 - Marketing pages → `landing-page-craft`.
-- Motion and interaction feel → `animate/design-engineering`, `animate/animate`.
+- Motion and interaction feel → `animate:design-engineering`, `animate:animate`.
 - Data fetching, procedures, server logic → `next-saas/*`.
 - Interface wording → `ux-copy`.
 
@@ -140,8 +140,8 @@ These recur, and each has a specific fix:
 - Check 320px and 200% zoom.
 - Confirm no `"use client"` sits higher than it needs to.
 
-Then hand the interaction polish to `animate/design-engineering` and the review to
-`critique/ui-critique`.
+Then hand the interaction polish to `animate:design-engineering` and the review to
+`critique:ui-critique`.
 
 ## Sources
 `frontend-design` (Anthropic); ConardLi `web-design-engineer`; MengTo `web-design`; jakubkrehel

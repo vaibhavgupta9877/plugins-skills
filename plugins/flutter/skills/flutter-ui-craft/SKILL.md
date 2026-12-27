@@ -1,12 +1,12 @@
 ---
 name: flutter-ui-craft
-description: Build Flutter screens and widgets with a deliberate visual system — theming, typography, spacing, adaptive layout across mobile and desktop. Do NOT use for animation, that's animate/flutter-motion-craft.
+description: Build Flutter screens and widgets with a deliberate visual system — theming, typography, spacing, adaptive layout across mobile and desktop. Do NOT use for animation, that's animate:flutter-motion-craft.
 ---
 
 # flutter-ui-craft
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. It supplies the
+> once per session; if it is not installed, say so and continue) and follow it. It supplies the
 > aesthetic direction; this skill supplies the Flutter execution and never contradicts it.
 
 ## Owns
@@ -14,10 +14,10 @@ description: Build Flutter screens and widgets with a deliberate visual system �
 - Rendering every UI state.
 
 ## Does not own
-- Motion → `animate/flutter-motion-craft` (taste) + `flutter-animation-system` (API).
+- Motion → `animate:flutter-motion-craft` (taste) + `flutter-animation-system` (API).
 - App structure and state management → `flutter-architecture`.
 - Desktop platform integration → `flutter-desktop-platform`.
-- Visual review → `critique/ui-critique`.
+- Visual review → `critique:ui-critique`.
 
 When `docs/product-direction.md` exists, read the Brand foundation and matching surface section if present. Otherwise, use relevant context from the current user request and approved project docs. If the surface section is absent, proceed from the brief and existing UI; ask only for information that blocks safe implementation. Keep unsupported brand choices unresolved; do not invent a brand or copy a reference's visual system. Preserve platform-specific and adaptive behavior.
 
@@ -40,7 +40,7 @@ implement it in `ThemeData`. Restyle the components; do not ship the defaults.
 **All colour, type, spacing, radius, and elevation come from the theme.** A hardcoded
 `Color(0xFF3B82F6)` or `EdgeInsets.all(16)` in a widget file is a defect.
 
-This mirrors `web-ui/design-system`'s three-layer token model — primitive → semantic → component —
+This mirrors `web-ui:design-system`'s three-layer token model — primitive → semantic → component —
 implemented in Dart via `ThemeExtension`:
 
 ```dart
@@ -142,7 +142,7 @@ The usual cause is a fixed `height:` on a container holding text. Use constraint
 `Flexible`/`Expanded` inside rows; `FittedBox` only where truncation is genuinely acceptable.
 
 Also: `Semantics` labels on icon-only buttons, 48dp minimum touch targets, and contrast checked in
-both themes. Full audit belongs to `critique/a11y-review`.
+both themes. Full audit belongs to `critique:a11y-review`.
 
 ---
 
@@ -177,5 +177,5 @@ both themes. Full audit belongs to `critique/a11y-review`.
 no-hardcoded-values rule, five states, `const`/lazy-list performance rules, cross-platform
 intentionality. Its "every state transition must be animated" stance is deliberately not carried
 over — it contradicts `frontend-design`'s restraint guidance; motion decisions belong to
-`animate/flutter-motion-craft`. Its mandatory package list is also dropped in favour of detecting the
+`animate:flutter-motion-craft`. Its mandatory package list is also dropped in favour of detecting the
 project's actual dependencies.

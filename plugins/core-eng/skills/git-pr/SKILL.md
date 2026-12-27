@@ -10,7 +10,7 @@ description: Branch naming, commit messages, PR descriptions, and merge hygiene.
 
 ## Does not own
 - Review of the code itself → `code-review`.
-- Release tagging and publishing for crates → `rust-crate/publish-open-source`.
+- Release tagging and publishing for crates → `rust-crate:publish-open-source`.
 
 ---
 
@@ -101,4 +101,4 @@ change, in the user's vocabulary — not the internal function that changed.
 
 **Public Rust crates:** commits and changelog entries are read by strangers who will never
 see the code. Write them for an external audience: what changed in the public API, what
-breaks, what to do about it. See `rust-crate/publish-open-source` for release mechanics.
+breaks, what to do about it. See `rust-crate:publish-open-source` for release mechanics.

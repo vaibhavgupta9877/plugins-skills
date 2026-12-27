@@ -1,6 +1,6 @@
 ---
 name: api-ergonomics
-description: Design the public API of a Rust crate for external consumers — naming, trait design, generics vs dyn, builders, semver-safe evolution. Do NOT use to review an existing API, that's critique/api-critique.
+description: Design the public API of a Rust crate for external consumers — naming, trait design, generics vs dyn, builders, semver-safe evolution. Do NOT use to review an existing API, that's critique:api-critique.
 ---
 
 # api-ergonomics
@@ -9,7 +9,7 @@ description: Design the public API of a Rust crate for external consumers — na
 - Designing a public surface that strangers can use correctly on the first try.
 
 ## Does not own
-- Reviewing an existing surface → `critique/api-critique`.
+- Reviewing an existing surface → `critique:api-critique`.
 - Internal structure, visibility policy, error architecture → `crate-architecture`.
 - Publish mechanics and semver tooling → `publish-open-source`.
 
@@ -185,6 +185,6 @@ internal invariant.
 
 ## 8. Before it ships
 
-Run the surface through **`critique/api-critique`** for the review pass — this skill designs, that
+Run the surface through **`critique:api-critique`** for the review pass — this skill designs, that
 one judges, and the two should not be the same reading. Then `publish-open-source` for the release
 mechanics.

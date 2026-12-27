@@ -30,10 +30,10 @@
 **Does NOT own:** terminology → `animation-vocabulary`; finding where to animate → `find-animation-opportunities`; fixing existing motion → `improve-animations`; scroll-linked → `scroll-motion`.
 
 **Body must cover:**
-- **[R4] Read `/mnt/skills/public/frontend-design/SKILL.md` first.**
+- **[R4] Invoke the `frontend-design` skill first.**
 - Default answer to "should this animate" is **no**. Motion is justified when it explains a spatial or causal relationship, maintains continuity across a state change, or gives feedback that the system heard the user. Decoration is not a justification.
 - Duration defaults that are correct far more often than the model's instinct: micro-feedback (hover, press) 100–150ms · state change / reveal 200–300ms · layout or route transition 300–400ms · anything past 500ms needs a written reason. Exits are faster than entrances, always.
-- Easing: never linear except for continuous/looping motion. Entering elements decelerate (`ease-out`). Exiting elements accelerate (`ease-in`). `ease-in-out` for elements that move while staying present. Springs for anything the user directly manipulates — mass/stiffness/damping beats duration for gestural motion.
+- Easing: never linear except for continuous/looping motion. Entering elements decelerate (`ease-out`). Exiting elements also decelerate, just faster; never `ease-in`. `ease-in-out` for elements that move while staying present. Springs for anything the user directly manipulates — mass/stiffness/damping beats duration for gestural motion.
 - Animate only compositor-safe properties on web: `transform` and `opacity`. Animating `width`, `height`, `top`, `left`, `margin`, or `box-shadow` is a defect. Use `FLIP` for layout transitions.
 - Interruptibility is non-negotiable. An animation the user can't interrupt is a bug. Motion must be re-targetable mid-flight.
 - Honour `prefers-reduced-motion` in every implementation — reduce to opacity-only or instant, never just disable and leave a broken state.
@@ -153,7 +153,7 @@
 - **[R4] frontend-design directive.** Then load `animation-vocabulary`.
 - **State the boundary explicitly:** this skill decides *what and how it feels*; `flutter/flutter-animation-system` implements it. If that plugin isn't enabled, say so and implement conservatively with implicit animations only.
 - Prefer implicit animations (`AnimatedContainer`, `AnimatedOpacity`, `AnimatedSwitcher`, `TweenAnimationBuilder`) for state changes. Reach for an explicit `AnimationController` only when you need orchestration, interruption control, or a driven sequence. Most Flutter animation code uses a controller where an implicit widget would do.
-- Curve defaults: `Curves.easeOutCubic` for entrances, `Curves.easeInCubic` for exits, `Curves.easeInOutCubic` for moves, spring simulations for gesture-driven motion. Do not use `Curves.easeInOut` reflexively.
+- Curve defaults: `Curves.easeOutCubic` for entrances, a shorter decelerating curve for exits (`Curves.easeInCubic` only as `reverseCurve`), `Curves.easeInOutCubic` for moves, spring simulations for gesture-driven motion. Do not use `Curves.easeInOut` reflexively.
 - **Platform-appropriate motion is a real constraint, not a nicety.** Android expects Material motion (shared axis, fade-through, container transform) and follows system animation scale. Windows and Linux desktop expect *less* motion, faster durations, no bouncy springs, and hover states that mobile doesn't have. A single motion spec across all three platforms will feel wrong on at least one. Branch on `defaultTargetPlatform` / form factor.
 - Desktop-specific: window resize must not animate, hover is now a real state, pointer precision means smaller hit targets are acceptable but motion should be snappier (~30% shorter durations than mobile).
 - Honour `MediaQuery.of(context).disableAnimations`.

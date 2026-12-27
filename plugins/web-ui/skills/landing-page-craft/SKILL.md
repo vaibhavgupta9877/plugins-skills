@@ -6,7 +6,7 @@ description: Build or upgrade a marketing landing page, hero section, or product
 # landing-page-craft
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. It owns the
+> once per session; if it is not installed, say so and continue) and follow it. It owns the
 > aesthetic direction — palette, typefaces, the signature element. This skill owns structure,
 > conversion, and page craft, and never overrides its visual choices with defaults of its own.
 
@@ -15,7 +15,7 @@ description: Build or upgrade a marketing landing page, hero section, or product
 - Page copy for those sections.
 
 ## Does not own
-- Motion implementation → `animate/scroll-motion`, `animate/design-engineering`. This skill
+- Motion implementation → `animate:scroll-motion`, `animate:design-engineering`. This skill
   *specifies* the moment; those build it.
 - In-app product UI → `web-design-engineering`.
 - Token system → `design-system`. Interface copy voice rules → `ux-copy`.
@@ -48,7 +48,7 @@ moment, whatever the subject calls for.
 For a premium/award-grade page, choose the hero *shape* from the premise — type-as-image, artifact,
 world, roster, or maxim — using `reference/premium-section-patterns.md`, which also covers
 numbered buckets, index rows, method steps, and footer-as-finale. If the page has no design language
-and the user wants it distinctive, route to `product-direction/art-direction` first.
+and the user wants it distinctive, route to `product-direction:art-direction` first.
 
 **"Big number + small label + gradient accent" is the template answer.** Use it only if it is
 genuinely the best option for this brief, and be able to say why.
@@ -108,14 +108,14 @@ keeps diffs reviewable and control in the user's hands.
 
 ## 5. One signature moment
 
-**Specify exactly one**, then hand implementation to `animate/scroll-motion` (if scroll-linked) or
-`animate/design-engineering` (if interaction-linked).
+**Specify exactly one**, then hand implementation to `animate:scroll-motion` (if scroll-linked) or
+`animate:design-engineering` (if interaction-linked).
 
 **Every section having an effect is the failure mode.** It is also the most reliable tell that a page
 was generated rather than designed. Reveals elsewhere stay subtle and fast: 200–300ms, 8–24px
 translate, opacity — never 600ms fades and large slide-ins. The exception is a design language with
 an editorial or cinematic tempo: headline line-mask reveals may run 600–900ms (see
-`animate/scroll-motion` Step 8); body copy and cards stay fast.
+`animate:scroll-motion` Step 8); body copy and cards stay fast.
 
 Write the moment as a spec — what it is, what it communicates, where it sits — not as an
 implementation.
@@ -130,7 +130,7 @@ Non-negotiable baseline:
 - **LCP under 2.5s** on real hardware and a throttled connection.
 - **No CLS** from webfonts or images: `next/font` with `display: swap` and a metric-matched fallback;
   explicit `width`/`height` or `aspect-ratio` on every image.
-- `next/image` with correct `sizes`, and `priority` on the LCP image only.
+- `next/image` with correct `sizes`, and `preload` (`priority` before Next.js 16) on the LCP image only.
 - No render-blocking third-party script above the fold. Analytics loads after.
 - The hero must not depend on client-side fetching.
 

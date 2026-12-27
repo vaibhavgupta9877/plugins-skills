@@ -1,20 +1,20 @@
 ---
 name: copy-critique
-description: Review interface copy — labels, buttons, errors, empty states, onboarding — for clarity and voice consistency. Do NOT use to write new copy, that's web-ui/ux-copy.
+description: Review interface copy — labels, buttons, errors, empty states, onboarding — for clarity and voice consistency. Do NOT use to write new copy, that's web-ui:ux-copy.
 ---
 
 # copy-critique
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and read its **"More on writing in
+> once per session; if it is not installed, say so and continue) and read its **"More on writing in
 > design"** section. That is the standard. Judge against it directly rather than restating it.
 
 ## Owns
 - Judging existing interface text.
 
 ## Does not own
-- Authoring copy → `web-ui/ux-copy`.
-- Marketing and landing headlines → `web-ui/landing-page-craft`.
+- Authoring copy → `web-ui:ux-copy`.
+- Marketing and landing headlines → `web-ui:landing-page-craft`.
 - Visual treatment of type → `ui-critique`.
 
 **Findings only.**

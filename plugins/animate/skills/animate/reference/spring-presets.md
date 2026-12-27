@@ -84,7 +84,7 @@ stiffness: 100` is `2 * sqrt(100 * 1) = 20`. Below that oscillates, above is slu
 
 Use a spring for anything the user drags (sheets, dismissible cards, sliders); use a curve for
 discrete state changes. See `flutter-motion-craft` for the decision and
-`flutter/flutter-animation-system` for the mechanics.
+`flutter:flutter-animation-system` for the mechanics.
 
 ---
 

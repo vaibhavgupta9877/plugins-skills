@@ -1,6 +1,6 @@
 ---
 name: crate-architecture
-description: Structure a Rust crate or workspace — module layout, feature flags, visibility, workspace organisation, error type strategy. Do NOT use for public API surface review, that's critique/api-critique.
+description: Structure a Rust crate or workspace — module layout, feature flags, visibility, workspace organisation, error type strategy. Do NOT use for public API surface review, that's critique:api-critique.
 ---
 
 # crate-architecture
@@ -13,7 +13,7 @@ description: Structure a Rust crate or workspace — module layout, feature flag
 - Public API ergonomics and naming → `api-ergonomics`.
 - Publishing mechanics → `publish-open-source`.
 - Async runtime design → `async-services`.
-- Reviewing an existing surface → `critique/api-critique`.
+- Reviewing an existing surface → `critique:api-critique`.
 
 **This skill assumes you know Rust.** It encodes decisions — how this codebase structures crates,
 what its error policy is, what gets to be `pub` — not language reference.

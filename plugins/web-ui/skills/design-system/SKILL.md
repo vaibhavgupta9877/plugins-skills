@@ -6,7 +6,7 @@ description: Define, extend, or audit the design token system and component libr
 # design-system
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it. **The palette and
+> once per session; if it is not installed, say so and continue) and follow it. **The palette and
 > type *choices* come from there.** This skill turns those choices into a system and never overrides
 > them with defaults of its own.
 
@@ -19,7 +19,7 @@ description: Define, extend, or audit the design token system and component libr
 - Aesthetic direction → `frontend-design`.
 - Page and screen composition → `web-design-engineering`.
 - Marketing pages → `landing-page-craft`.
-- Visual review as findings → `critique/ui-critique`.
+- Visual review as findings → `critique:ui-critique`.
 
 **Stack assumption:** Next.js App Router + TypeScript + Tailwind + shadcn/ui. **Detect and follow the
 repo's actual setup**; do not impose this on a repo that differs.
@@ -145,7 +145,7 @@ Keep the components in the repo (that is the model) and treat edits to them as n
 - **Sensible defaults.** No required prop that has an obvious default.
 - Spread the rest of the native props. A `Button` that drops `aria-label` or `type` is a trap.
 - Compound components (`Card`, `Card.Header`) over a component with fifteen props.
-- Every interactive component ships all five states — see `animate/design-engineering`.
+- Every interactive component ships all five states — see `animate:design-engineering`.
 
 ---
 

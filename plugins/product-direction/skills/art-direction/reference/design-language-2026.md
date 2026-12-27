@@ -113,7 +113,7 @@ Awwwards also scores accessibility separately, and many SOTD winners score poorl
 - **Hover-revealed media** on index rows; image follows cursor with lerp 0.1–0.15.
 - **Physics toys** (Cloudstudio's draggable pills, `cursor: grab` *(observed)*) — one per site, only if the premise is playful.
 
-Implementation belongs to `animate/scroll-motion` (read its `reference/award-grade-choreography.md`) and `animate/animate`.
+Implementation belongs to `animate:scroll-motion` (read its `reference/award-grade-choreography.md`) and `animate:animate`.
 
 ---
 

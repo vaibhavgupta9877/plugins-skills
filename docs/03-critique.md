@@ -21,7 +21,7 @@ When `docs/product-direction.md` exists, `ui-critique` uses verified Brand found
 **Does NOT own:** motion → `motion-critique`; accessibility → `a11y-review`; interface wording → `copy-critique`; building the fix → `web-ui/*` or `flutter/flutter-ui-craft`.
 
 **Body must cover:**
-- **[R4] First read `/mnt/skills/public/frontend-design/SKILL.md`.** Judge against its standard: is there a real point of view, or is this the templated default?
+- **[R4] First invoke the `frontend-design` skill.** Judge against its standard: is there a real point of view, or is this the templated default?
 - Use the three AI-design tells as diagnostic prompts, not bans: warm-cream + high-contrast serif + terracotta accent; near-black + single acid accent; broadsheet hairline-rule grid. A resemblance without product-specific rationale is `should-fix`, not automatically **blocking**. Reserve blocking for verified-direction conflicts or material task, trust, readability, accessibility, or performance harm; fake proof remains blocking because it is false evidence.
 - Check order: does the hierarchy match the actual priority of the content → is spacing on a consistent scale → is the type scale deliberate → is colour doing work or decorating → is there a signature element, and is exactly one thing bold while everything else stays quiet.
 - Consistency sweep: same component, different spacing/radius/shadow across screens is the most common real defect.
@@ -43,7 +43,7 @@ When `docs/product-direction.md` exists, `ui-critique` uses verified Brand found
 **Does NOT own:** creating or fixing motion → `animate/*`.
 
 **Body must cover:**
-- **[R4] First read `/mnt/skills/public/frontend-design/SKILL.md`** — specifically its restraint guidance. Extra animation is a primary AI-generated tell.
+- **[R4] First invoke the `frontend-design` skill** — specifically its restraint guidance. Extra animation is a primary AI-generated tell.
 - Load `animate/animation-vocabulary` for shared terminology so findings are precise rather than "feels off."
 - Check order: **purpose** (does this motion carry information, or is it decoration) → **duration** (most AI-authored motion is 2–3× too slow; enter 150–250ms, exit faster) → **easing** (linear and symmetric ease-in-out are the two most common defects; exits should not ease-in) → **choreography** (is there one orchestrated moment, or scattered independent effects) → **interruption** (what happens if the user acts mid-animation — does it queue, jump, or gracefully redirect) → **performance** (is it compositor-only on web; is it rebuilding the widget tree on Flutter).
 - `prefers-reduced-motion` unhandled is a **blocking** finding on web. Flutter equivalent: `MediaQuery.disableAnimations`.
@@ -119,7 +119,7 @@ When `docs/product-direction.md` exists, `ui-critique` uses verified Brand found
 **Does NOT own:** authoring copy → `web-ui/ux-copy`; marketing copy → `web-ui/landing-page-craft`.
 
 **Body must cover:**
-- **[R4] Read `/mnt/skills/public/frontend-design/SKILL.md`**, "More on writing in design" section — it is the standard. Judge against it directly.
+- **[R4] Invoke the `frontend-design` skill**, "More on writing in design" section — it is the standard. Judge against it directly.
 - Highest-value checks: does a control name what happens ("Save changes" not "Submit") · does the action keep its name through the whole flow · do errors say what broke *and* how to fix it · are empty states an invitation or a dead end · is anything named after implementation rather than user intent.
 - Voice consistency across screens matters more than any individual line.
 

@@ -6,7 +6,7 @@ description: Build scroll-triggered reveals, scroll-scrubbed sequences, parallax
 # scroll-motion
 
 > **Read first.** Invoke the `frontend-design` skill (plugin `frontend-design@claude-plugins-official`;
-> on Linux sandboxes, `/mnt/skills/public/frontend-design/SKILL.md`) and follow it — particularly
+> once per session; if it is not installed, say so and continue) and follow it — particularly
 > "spend your boldness in one place". This skill applies that rule to scroll.
 
 ## Owns
@@ -15,8 +15,8 @@ description: Build scroll-triggered reveals, scroll-scrubbed sequences, parallax
 ## Does not own
 - General motion → `animate`.
 - Flutter scroll effects → `flutter-motion-craft`.
-- Judging existing scroll motion → `critique/motion-critique`.
-- Page structure and section order → `web-ui/landing-page-craft` (it specifies the moment; this skill
+- Judging existing scroll motion → `critique:motion-critique`.
+- Page structure and section order → `web-ui:landing-page-craft` (it specifies the moment; this skill
   builds it).
 
 If `docs/product-direction.md` has a matching surface section or a `Design language` section, read its motion purposes, tempo, easings, and constraints. If that section is absent, use the current task and this skill's frequency gate; missing direction is not permission to add narrative or cinematic motion. Any motion remains subject to this skill's accessibility and performance checks.
@@ -67,9 +67,11 @@ const io = new IntersectionObserver((entries) => {
 ```
 
 ```css
-[data-reveal] { opacity: 0; transform: translateY(16px);
-                transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
-[data-reveal][data-revealed] { opacity: 1; transform: none; }
+@media (scripting: enabled) {        /* no JS → never hidden */
+  [data-reveal] { opacity: 0; transform: translateY(16px);
+                  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out); }
+  [data-reveal][data-revealed] { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
@@ -95,7 +97,7 @@ The shape, every time:
 
 ```js
 const track = document.querySelector("[data-track]");   // tall parent
-const stage = document.querySelector("[data-stage]");   // sticky child
+const layers = track.querySelectorAll("[data-scrub]");   // the few moving elements in the sticky stage
 let ticking = false;
 
 function onScroll() {
@@ -105,14 +107,15 @@ function onScroll() {
     const r = track.getBoundingClientRect();
     const total = r.height - window.innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));   // 0..1
-    stage.style.setProperty("--p", p.toFixed(4));
+    for (const el of layers) el.style.setProperty("--p", p.toFixed(4));
     ticking = false;
   });
 }
 addEventListener("scroll", onScroll, { passive: true });
 ```
 
-Then read `--p` in CSS. Do the geometry read once per frame inside the rAF, never per element.
+Then read `--p` in CSS on those same elements. Set it on each moving element, not on the stage: a
+variable on the parent recalculates styles for everything inside it. Do the geometry read once per frame inside the rAF, never per element.
 
 Where `animation-timeline: view()` / `scroll()` is available and the sequence is simple, prefer it —
 it runs off the main thread. Feature-detect and fall back to the handler above.
